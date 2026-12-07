@@ -1,0 +1,2652 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>MindCare - ดูแลใจ เข้าใจตัวเอง</title>
+  
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#8B5CF6">
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #f0e6ff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+}
+
+.app-container {
+  width: 390px;
+  height: 844px;
+  background: linear-gradient(180deg, #f5f0ff 0%, #ffffff 100%);
+  border-radius: 40px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 20px 60px rgba(139, 92, 246, 0.3);
+  border: 8px solid #1a1a1a;
+}
+
+.screen {
+  display: none;
+  height: 100%;
+  overflow-y: auto;
+  padding-bottom: 80px;
+}
+
+.screen.active {
+  display: block;
+}
+
+/* Splash */
+.splash-content {
+  text-align: center;
+  padding: 40px 30px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #f3e8ff 0%, #e9d5ff 50%, #f5f0ff 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.splash-content::before,
+.splash-content::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.4);
+}
+
+.splash-content::before {
+  width: 180px;
+  height: 180px;
+  top: -40px;
+  left: -40px;
+}
+
+.splash-content::after {
+  width: 140px;
+  height: 140px;
+  bottom: 60px;
+  right: -30px;
+}
+
+.tagline-bubble {
+  background: white;
+  border-radius: 30px;
+  padding: 16px 24px;
+  margin-bottom: 30px;
+  box-shadow: 0 4px 15px rgba(139, 92, 246, 0.15);
+  font-size: 18px;
+  color: #7c3aed;
+  font-weight: 600;
+  line-height: 1.4;
+  position: relative;
+  z-index: 1;
+}
+
+.splash-illustration {
+  font-size: 90px;
+  margin: 20px 0;
+  position: relative;
+  z-index: 1;
+}
+
+.splash-illustration span {
+  margin: 0 10px;
+}
+
+.footer-note {
+  margin-top: 40px;
+  font-size: 13px;
+  color: #7c3aed;
+  opacity: 0.9;
+  line-height: 1.6;
+  position: relative;
+  z-index: 1;
+}
+
+.footer-note u {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.school-logo {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  margin-bottom: 20px;
+  border: 4px solid white;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.logo-heart {
+  font-size: 60px;
+  margin: 10px 0;
+}
+
+.splash-content h1 {
+  font-size: 42px;
+  color: #7c3aed;
+  margin: 10px 0;
+  font-weight: 700;
+}
+
+.tagline {
+  font-size: 18px;
+  color: #6b21a8;
+  margin: 15px 0 30px;
+  line-height: 1.5;
+}
+
+.illustration {
+  font-size: 80px;
+  margin: 20px 0;
+}
+
+.footer-note {
+  margin-top: 30px;
+  font-size: 12px;
+  color: #7c3aed;
+  opacity: 0.8;
+}
+
+/* Buttons */
+.btn-primary {
+  background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+  color: white;
+  border: none;
+  padding: 16px 40px;
+  border-radius: 30px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  margin: 15px 0;
+  box-shadow: 0 4px 15px rgba(139, 92, 246, 0.4);
+  transition: transform 0.2s;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  background: white;
+  color: #7c3aed;
+  border: 2px solid #ddd6fe;
+  padding: 12px 24px;
+  border-radius: 25px;
+  font-size: 14px;
+  margin: 8px 0;
+  width: 80%;
+  cursor: pointer;
+}
+
+.btn-google {
+  background: white;
+  border: 1px solid #e5e7eb;
+  padding: 14px;
+  border-radius: 25px;
+  width: 100%;
+  margin: 10px 0;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+/* Header */
+.header {
+  display: flex;
+  align-items: center;
+  padding: 50px 20px 20px;
+  background: white;
+}
+
+.back-btn {
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  margin-right: 15px;
+  color: #7c3aed;
+}
+
+.header h2 {
+  font-size: 18px;
+  color: #1f2937;
+  font-weight: 600;
+}
+
+/* Top Bar Home */
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 50px 20px 20px;
+}
+
+.greeting h2 {
+  font-size: 22px;
+  color: #1f2937;
+}
+
+.greeting p {
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.avatar {
+  font-size: 40px;
+  background: #f3e8ff;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Quick Actions */
+.quick-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  padding: 10px 20px;
+}
+
+.action-card {
+  background: white;
+  border-radius: 24px;
+  padding: 20px 15px;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(139, 92, 246, 0.12);
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.action-card:hover {
+  transform: translateY(-3px);
+}
+
+.action-icon {
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+
+.action-card span {
+  font-size: 13px;
+  color: #374151;
+  font-weight: 500;
+}
+
+/* Quote */
+.quote-card {
+  background: #faf5ff;
+  margin: 15px 20px;
+  padding: 18px;
+  border-radius: 24px;
+  border-left: 4px solid #c4b5fd;
+  box-shadow: 0 4px 15px rgba(139, 92, 246, 0.08);
+}
+
+.quote {
+  font-style: italic;
+  color: #6b21a8;
+  margin-top: 8px;
+  line-height: 1.6;
+}
+
+/* Bottom Nav */
+.bottom-nav {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: white;
+  display: flex;
+  justify-content: space-around;
+  padding: 10px 0 20px;
+  border-top: 1px solid #f3e8ff;
+  box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+}
+
+.nav-item {
+  text-align: center;
+  font-size: 11px;
+  color: #9ca3af;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.nav-item.active {
+  color: #7c3aed;
+  font-weight: 600;
+}
+
+.nav-item span {
+  font-size: 20px;
+}
+
+/* Mood Screen */
+.mood-content {
+  padding: 20px;
+}
+
+.mood-content h3 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #374151;
+}
+
+.mood-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.mood-item {
+  background: white;
+  border-radius: 16px;
+  padding: 15px 10px;
+  text-align: center;
+  cursor: pointer;
+  border: 2px solid transparent;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  transition: all 0.2s;
+}
+
+.mood-item.selected {
+  border-color: #8b5cf6;
+  background: #f5f3ff;
+  transform: scale(1.05);
+}
+
+.mood-emoji {
+  font-size: 36px;
+  margin-bottom: 5px;
+}
+
+.mood-item span {
+  font-size: 12px;
+  color: #4b5563;
+}
+
+#mood-note, #good-things {
+  width: 100%;
+  height: 100px;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 15px;
+  font-family: inherit;
+  font-size: 14px;
+  resize: none;
+  margin-bottom: 10px;
+  background: white;
+}
+
+/* Stats */
+.stats-content {
+  padding: 20px;
+}
+
+.tabs {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.tab {
+  padding: 8px 16px;
+  border-radius: 20px;
+  background: #f3f4f6;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.tab.active {
+  background: #8b5cf6;
+  color: white;
+}
+
+.chart-container {
+  background: white;
+  border-radius: 20px;
+  padding: 15px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.summary-pie {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: white;
+  padding: 20px;
+  border-radius: 20px;
+}
+
+.pie {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.legend {
+  font-size: 13px;
+}
+
+.legend div {
+  margin: 6px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+/* Assessment */
+.assessment-intro {
+  padding: 20px;
+}
+
+.assessment-intro ul {
+  margin: 20px 0;
+  padding-left: 20px;
+  color: #4b5563;
+}
+
+.assessment-intro li {
+  margin: 8px 0;
+}
+
+.hidden {
+  display: none;
+}
+
+.question-card {
+  background: white;
+  margin: 15px 20px;
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.question-card h4 {
+  margin-bottom: 15px;
+  color: #1f2937;
+}
+
+.options label {
+  display: block;
+  padding: 10px;
+  margin: 5px 0;
+  background: #f9fafb;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.options input {
+  margin-right: 8px;
+}
+
+.result-box {
+  text-align: center;
+  padding: 30px 20px;
+}
+
+.score-circle {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #fbbf24, #f59e0b);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 20px auto;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+/* Activities, Knowledge, Help */
+.activity-list, .knowledge-list, .help-list {
+  padding: 10px 20px;
+}
+
+.activity-card, .knowledge-card, .help-card {
+  background: white;
+  border-radius: 16px;
+  padding: 16px;
+  margin: 10px 0;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  box-shadow: 0 2px 10px rgba(139, 92, 246, 0.08);
+  cursor: pointer;
+}
+
+.act-icon, .kn-icon, .help-icon {
+  font-size: 32px;
+  width: 50px;
+  text-align: center;
+}
+
+.activity-card h4, .knowledge-card h4, .help-card h4 {
+  font-size: 15px;
+  color: #1f2937;
+  margin-bottom: 4px;
+}
+
+.activity-card p, .knowledge-card p, .help-card p {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+/* Profile */
+.profile-content {
+  text-align: center;
+  padding: 30px 20px;
+}
+
+.profile-logo {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  margin-bottom: 15px;
+  border: 4px solid #ddd6fe;
+}
+
+.profile-stats {
+  background: white;
+  border-radius: 16px;
+  padding: 20px;
+  margin: 20px 0;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.profile-stats div {
+  margin: 10px 0;
+  font-size: 15px;
+}
+
+/* Login */
+.login-form {
+  padding: 20px;
+}
+
+.input-group {
+  display: flex;
+  align-items: center;
+  background: white;
+  border-radius: 12px;
+  padding: 12px 15px;
+  margin: 12px 0;
+  border: 1px solid #e5e7eb;
+}
+
+.input-group input {
+  border: none;
+  outline: none;
+  flex: 1;
+  margin-left: 10px;
+  font-size: 14px;
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #6b7280;
+  margin: 10px 0;
+}
+
+.or {
+  text-align: center;
+  color: #9ca3af;
+  margin: 15px 0;
+}
+
+.register-link {
+  text-align: center;
+  color: #7c3aed;
+  margin-top: 15px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.search-bar {
+  padding: 0 20px 15px;
+}
+
+.search-bar input {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 25px;
+  border: 1px solid #e5e7eb;
+  font-size: 14px;
+  background: white;
+}
+
+/* Stretch */
+.stretch-content {
+  padding: 15px 20px;
+}
+.stretch-content .intro {
+  background: #faf5ff;
+  padding: 15px;
+  border-radius: 12px;
+  margin-bottom: 15px;
+  text-align: center;
+  color: #6b21a8;
+}
+.stretch-item {
+  background: white;
+  padding: 15px;
+  border-radius: 12px;
+  margin: 10px 0;
+  box-shadow: 0 2px 8px rgba(139, 92, 246, 0.08);
+}
+.stretch-item h4 {
+  color: #7c3aed;
+  margin-bottom: 5px;
+}
+.stretch-item p {
+  font-size: 14px;
+  color: #4b5563;
+}
+.note {
+  text-align: center;
+  margin-top: 15px;
+  font-size: 13px;
+  color: #7c3aed;
+}
+
+/* Modal */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+.modal.hidden {
+  display: none;
+}
+.modal-content {
+  background: white;
+  border-radius: 24px;
+  padding: 25px;
+  width: 85%;
+  max-width: 340px;
+  text-align: center;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+}
+.modal-content h3 {
+  color: #7c3aed;
+  margin-bottom: 10px;
+}
+.modal-content p {
+  color: #4b5563;
+  margin-bottom: 15px;
+  line-height: 1.5;
+}
+.breath-circle {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #a78bfa, #8b5cf6);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 15px auto;
+  font-weight: 600;
+  font-size: 16px;
+  transition: transform 0.5s ease;
+}
+.breath-circle.inhale {
+  transform: scale(1.3);
+}
+.breath-circle.exhale {
+  transform: scale(0.8);
+}
+.timer {
+  font-size: 36px;
+  font-weight: bold;
+  color: #7c3aed;
+  margin: 10px 0;
+}
+.modal-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 15px;
+}
+.modal-buttons .btn-primary,
+.modal-buttons .btn-secondary {
+  width: 100%;
+  margin: 0;
+}
+#sound-controls button {
+  background: #f3e8ff;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 20px;
+  margin: 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+#sound-controls.hidden {
+  display: none;
+}
+
+/* Knowledge Detail */
+.detail-content {
+  padding: 15px 20px 100px;
+  line-height: 1.7;
+  color: #374151;
+}
+.detail-content h3 {
+  color: #7c3aed;
+  margin: 15px 0 10px;
+}
+.detail-content h4 {
+  color: #6b21a8;
+  margin: 12px 0 6px;
+}
+.detail-content ul, .detail-content ol {
+  padding-left: 20px;
+  margin: 8px 0;
+}
+.detail-content li {
+  margin: 6px 0;
+}
+.trend-good {
+  color: #10b981;
+  font-weight: 600;
+}
+.trend-bad {
+  color: #ef4444;
+  font-weight: 600;
+}
+.trend-neutral {
+  color: #f59e0b;
+  font-weight: 600;
+}
+.progress-card {
+  background: white;
+  border-radius: 16px;
+  padding: 15px;
+  margin: 15px 20px;
+  box-shadow: 0 2px 10px rgba(139, 92, 246, 0.1);
+  text-align: center;
+}
+
+</style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Splash Screen -->
+    <div id="splash" class="screen active">
+      <div class="splash-content">
+        <div class="tagline-bubble">ดูแลใจ เข้าใจตัวเอง<br>ไปด้วยกัน ♡</div>
+        <div class="splash-illustration">
+          <span>👩‍🎧</span>
+          <span style="font-size:60px; vertical-align:top;">💜</span>
+          <span>🎧</span>
+        </div>
+        <button class="btn-primary" onclick="showScreen('login')" style="padding:16px 50px; font-size:18px; position:relative; z-index:1;">เริ่มใช้งาน &nbsp;›</button>
+        <p class="footer-note">พัฒนาโดยนักเรียนมัธยมศึกษา<br><u>โรงเรียนนบพิตำวิทยา</u></p>
+      </div>
+    </div>
+
+    <!-- Login Screen -->
+    <div id="login" class="screen">
+      <div class="header">
+        <button class="back-btn" onclick="showScreen('splash')">←</button>
+        <h2>เข้าสู่ระบบ</h2>
+      </div>
+      <div class="login-form">
+        <div class="input-group">
+          <span>👤</span>
+          <input type="text" id="login-name" placeholder="ชื่อ-นามสกุล">
+        </div>
+        <div class="input-group">
+          <span>📚</span>
+          <select id="login-class" style="border:none; outline:none; flex:1; margin-left:10px; font-size:14px; background:transparent;">
+            <option value="">เลือกชั้นเรียน</option>
+            <option value="ม.1">ม.1</option>
+            <option value="ม.2">ม.2</option>
+            <option value="ม.3">ม.3</option>
+            <option value="ม.4">ม.4</option>
+            <option value="ม.5">ม.5</option>
+            <option value="ม.6">ม.6</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <span>🚪</span>
+          <input type="text" id="login-room" placeholder="ห้อง (เช่น 1, 2, 3)">
+        </div>
+        <div class="input-group">
+          <span>🔒</span>
+          <input type="password" id="login-password" placeholder="รหัสผ่าน">
+        </div>
+        <button class="btn-primary" onclick="loginUser()">เข้าสู่ระบบ</button>
+        <p class="or">หรือ</p>
+        <p class="register-link" onclick="showScreen('register')">ยังไม่มีบัญชี? ลงทะเบียนที่นี่</p>
+      </div>
+    </div>
+
+    <!-- Register Screen -->
+    <div id="register" class="screen">
+      <div class="header">
+        <button class="back-btn" onclick="showScreen('login')">←</button>
+        <h2>ลงทะเบียน</h2>
+      </div>
+      <div class="login-form">
+        <div class="input-group">
+          <span>👤</span>
+          <input type="text" id="reg-name" placeholder="ชื่อ-นามสกุล">
+        </div>
+        <div class="input-group">
+          <span>📚</span>
+          <select id="reg-class" style="border:none; outline:none; flex:1; margin-left:10px; font-size:14px; background:transparent;">
+            <option value="">เลือกชั้นเรียน</option>
+            <option value="ม.1">ม.1</option>
+            <option value="ม.2">ม.2</option>
+            <option value="ม.3">ม.3</option>
+            <option value="ม.4">ม.4</option>
+            <option value="ม.5">ม.5</option>
+            <option value="ม.6">ม.6</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <span>🚪</span>
+          <input type="text" id="reg-room" placeholder="ห้อง (เช่น 1, 2, 3)">
+        </div>
+        <div class="input-group">
+          <span>🔒</span>
+          <input type="password" id="reg-password" placeholder="ตั้งรหัสผ่าน (อย่างน้อย 4 ตัว)">
+        </div>
+        <div class="input-group">
+          <span>🔒</span>
+          <input type="password" id="reg-confirm" placeholder="ยืนยันรหัสผ่าน">
+        </div>
+        <button class="btn-primary" onclick="registerUser()">ลงทะเบียน</button>
+        <p class="register-link" onclick="showScreen('login')">มีบัญชีแล้ว? เข้าสู่ระบบ</p>
+      </div>
+    </div>
+
+    <!-- Home Screen -->
+    <div id="home" class="screen">
+      <div class="top-bar">
+        <div class="greeting">
+          <h2>สวัสดี,</h2>
+          <p>วันนี้เป็นอย่างไรบ้าง? ♡</p>
+        </div>
+        <div class="avatar" style="background:#e9d5ff; font-size:28px;">👦</div>
+      </div>
+      <div class="quick-actions">
+        <div class="action-card" onclick="showScreen('mood')">
+          <div class="action-icon">🧘‍♀️</div>
+          <span>บันทึกอารมณ์</span>
+        </div>
+        <div class="action-card" onclick="showScreen('assessment')">
+          <div class="action-icon">📋</div>
+          <span>แบบประเมิน<br>สุขภาพจิต</span>
+        </div>
+        <div class="action-card" onclick="showScreen('activities')">
+          <div class="action-icon">🎧</div>
+          <span>กิจกรรมผ่อนคลาย</span>
+        </div>
+        <div class="action-card" onclick="showScreen('knowledge')">
+          <div class="action-icon">📚</div>
+          <span>คลังความรู้</span>
+        </div>
+      </div>
+      <div class="action-card" onclick="showScreen('ai-chat')" style="margin: 10px 20px; display:flex; align-items:center; justify-content:center; gap:12px; padding:18px;">
+        <div class="action-icon" style="margin:0; font-size:28px;">💬</div>
+        <span style="font-size:15px; font-weight:600;">พูดคุยกับ MindCare AI</span>
+      </div>
+      <div class="quote-card" style="display:flex; align-items:center; gap:12px;">
+        <div style="flex:1;">
+          <p style="color:#7c3aed; font-weight:600; margin-bottom:6px;">💜 ข้อควรระวังวันนี้</p>
+          <p class="quote">"ไม่เป็นไรนะ... ถ้าวันนี้รู้สึกเหนื่อย พักสักหน่อย แล้วค่อยเริ่มใหม่ก็ได้นะ ♡"</p>
+        </div>
+        <div style="font-size:48px;">🐱</div>
+      </div>
+      <div class="bottom-nav">
+        <div class="nav-item active" onclick="showScreen('home')"><span>🏠</span>หน้าแรก</div>
+        <div class="nav-item" onclick="showScreen('mood')"><span>📝</span>บันทึก</div>
+        <div class="nav-item" onclick="showScreen('activities')"><span>🧘</span>กิจกรรม</div>
+        <div class="nav-item" onclick="showScreen('knowledge')"><span>📖</span>ความรู้</div>
+        <div class="nav-item" onclick="showScreen('profile')"><span>👤</span>โปรไฟล์</div>
+      </div>
+    </div>
+
+    <!-- Mood Recording -->
+    <div id="mood" class="screen">
+      <div class="header">
+        <button class="back-btn" onclick="showScreen('home')">←</button>
+        <h2>บันทึกอารมณ์</h2>
+      </div>
+      <div class="mood-content">
+        <h3>วันนี้คุณรู้สึกอย่างไร?</h3>
+        <div class="mood-grid">
+          <div class="mood-item" data-mood="happy" onclick="selectMood(this)">
+            <div class="mood-emoji">😊</div>
+            <span>มีความสุข</span>
+          </div>
+          <div class="mood-item" data-mood="good" onclick="selectMood(this)">
+            <div class="mood-emoji">🙂</div>
+            <span>ดี</span>
+          </div>
+          <div class="mood-item" data-mood="normal" onclick="selectMood(this)">
+            <div class="mood-emoji">😐</div>
+            <span>ปกติ</span>
+          </div>
+          <div class="mood-item" data-mood="sad" onclick="selectMood(this)">
+            <div class="mood-emoji">😢</div>
+            <span>เศร้า</span>
+          </div>
+          <div class="mood-item" data-mood="stressed" onclick="selectMood(this)">
+            <div class="mood-emoji">😰</div>
+            <span>เครียด</span>
+          </div>
+          <div class="mood-item" data-mood="anxious" onclick="selectMood(this)">
+            <div class="mood-emoji">😟</div>
+            <span>กังวล</span>
+          </div>
+        </div>
+
+        <h4 style="margin:20px 0 8px; color:#6b21a8;">📝 เขียนบันทึกความรู้สึก</h4>
+        <textarea id="mood-note" placeholder="เล่าความรู้สึกของวันนี้ได้เต็มที่เลย&#10;เช่น วันนี้รู้สึกเหนื่อยจากการเรียน แต่ก็มีช่วงที่สนุก..."></textarea>
+
+        <h4 style="margin:15px 0 8px; color:#7c3aed;">✨ เขียนสิ่งดี ๆ ที่เกิดขึ้นในวันนี้</h4>
+        <textarea id="good-things" placeholder="สิ่งดี ๆ เล็ก ๆ น้อย ๆ ที่เกิดขึ้นวันนี้&#10;เช่น เพื่อนยิ้มให้, ทำแบบฝึกหัดเสร็จ, อากาศดี..."></textarea>
+
+        <button class="btn-primary" onclick="saveMood()">บันทึก</button>
+      </div>
+      <div class="bottom-nav">
+        <div class="nav-item" onclick="showScreen('home')"><span>🏠</span>หน้าแรก</div>
+        <div class="nav-item active" onclick="showScreen('mood')"><span>📝</span>บันทึก</div>
+        <div class="nav-item" onclick="showScreen('activities')"><span>🧘</span>กิจกรรม</div>
+        <div class="nav-item" onclick="showScreen('knowledge')"><span>📖</span>ความรู้</div>
+        <div class="nav-item" onclick="showScreen('profile')"><span>👤</span>โปรไฟล์</div>
+      </div>
+    </div>
+
+    <!-- Statistics -->
+    <div id="stats" class="screen">
+      <div class="header">
+        <button class="back-btn" onclick="showScreen('home')">←</button>
+        <h2>สถิติอารมณ์</h2>
+      </div>
+      <div class="stats-content">
+        <div class="tabs">
+          <span class="tab active" onclick="setChartPeriod('week', this)">สัปดาห์</span>
+          <span class="tab" onclick="setChartPeriod('month', this)">เดือน</span>
+          <span class="tab" onclick="setChartPeriod('year', this)">ปี</span>
+        </div>
+        <div class="chart-container">
+          <canvas id="moodChart" width="300" height="180"></canvas>
+        </div>
+        <h3>สรุปอารมณ์ของคุณ</h3>
+        <div class="summary-pie">
+          <div id="mood-pie" class="pie" style="background: conic-gradient(#e5e7eb 0% 100%);"></div>
+          <div id="mood-legend" class="legend">
+            <div>ยังไม่มีข้อมูล</div>
+          </div>
+        </div>
+        <h3 style="margin-top:20px;">ประวัติอารมณ์ล่าสุด</h3>
+        <div id="mood-history-list" style="background:white; border-radius:16px; padding:10px; max-height:200px; overflow-y:auto;">
+          <p style="text-align:center; color:#6b7280;">ยังไม่มีประวัติ</p>
+        </div>
+      </div>
+      <div class="bottom-nav">
+        <div class="nav-item" onclick="showScreen('home')"><span>🏠</span>หน้าแรก</div>
+        <div class="nav-item" onclick="showScreen('mood')"><span>📝</span>บันทึก</div>
+        <div class="nav-item" onclick="showScreen('activities')"><span>🧘</span>กิจกรรม</div>
+        <div class="nav-item" onclick="showScreen('knowledge')"><span>📖</span>ความรู้</div>
+        <div class="nav-item" onclick="showScreen('profile')"><span>👤</span>โปรไฟล์</div>
+      </div>
+    </div>
+
+    <!-- Assessment PHQ-9 -->
+    <div id="assessment" class="screen">
+      <div class="header">
+        <button class="back-btn" onclick="showScreen('home')">←</button>
+        <h2>แบบประเมินสุขภาพจิต (30 ข้อ)</h2>
+      </div>
+      <div class="assessment-intro">
+        <p>แบบประเมินสุขภาพใจ 30 ข้อ แบ่งเป็น 5 ด้าน เพื่อช่วยให้คุณเข้าใจตัวเองมากขึ้น (ไม่ใช่การวินิจฉัยทางการแพทย์)</p>
+        <ul>
+          <li>⏱ มี 30 ข้อ ใช้เวลาประมาณ 8-12 นาที</li>
+          <li>ตอบตามความรู้สึกจริงในช่วง 2 สัปดาห์ที่ผ่านมา</li>
+          <li>ผลลัพธ์แสดงคะแนนรวมและแยกตาม 5 ด้าน พร้อมคำแนะนำ</li>
+          <li>หากมีความเสี่ยงสูง ควรปรึกษาครู ผู้ปกครอง หรือผู้เชี่ยวชาญ</li>
+        </ul>
+        <button class="btn-primary" onclick="startAssessment()">เริ่มทำแบบประเมิน</button>
+      </div>
+      <div id="assessment-questions" class="hidden">
+        <!-- Questions will be injected by JS -->
+      </div>
+      <div id="assessment-result" class="hidden">
+        <!-- Result will be shown here -->
+      </div>
+      <div class="bottom-nav">
+        <div class="nav-item" onclick="showScreen('home')"><span>🏠</span>หน้าแรก</div>
+        <div class="nav-item" onclick="showScreen('mood')"><span>📝</span>บันทึก</div>
+        <div class="nav-item" onclick="showScreen('activities')"><span>🧘</span>กิจกรรม</div>
+        <div class="nav-item" onclick="showScreen('knowledge')"><span>📖</span>ความรู้</div>
+        <div class="nav-item" onclick="showScreen('profile')"><span>👤</span>โปรไฟล์</div>
+      </div>
+    </div>
+
+    <!-- Activities -->
+    <div id="activities" class="screen">
+      <div class="header">
+        <button class="back-btn" onclick="showScreen('home')">←</button>
+        <h2>กิจกรรมผ่อนคลาย</h2>
+      </div>
+      <div class="activity-list">
+        <div class="activity-card" onclick="openBreathing()">
+          <div class="act-icon">🫁</div>
+          <div>
+            <h4>ฝึกหายใจ (Breathing)</h4>
+            <p>ลดความเครียด ช่วยให้ผ่อนคลาย</p>
+          </div>
+        </div>
+        <div class="activity-card" onclick="openMeditation()">
+          <div class="act-icon">🧘‍♀️</div>
+          <div>
+            <h4>สมาธิสั้น ๆ</h4>
+            <p>โฟกัสในปัจจุบัน 5 นาที</p>
+          </div>
+        </div>
+        <div class="activity-card" onclick="openSounds()">
+          <div class="act-icon">🎵</div>
+          <div>
+            <h4>เสียงผ่อนคลาย</h4>
+            <p>เสียงธรรมชาติช่วยให้สบายใจ</p>
+          </div>
+        </div>
+        <div class="activity-card" onclick="showScreen('stretch')">
+          <div class="act-icon">🤸</div>
+          <div>
+            <h4>ยืดเหยียดร่างกาย</h4>
+            <p>คลายความตึงเครียด</p>
+          </div>
+        </div>
+      </div>
+      <div class="bottom-nav">
+        <div class="nav-item" onclick="showScreen('home')"><span>🏠</span>หน้าแรก</div>
+        <div class="nav-item" onclick="showScreen('mood')"><span>📝</span>บันทึก</div>
+        <div class="nav-item active" onclick="showScreen('activities')"><span>🧘</span>กิจกรรม</div>
+        <div class="nav-item" onclick="showScreen('knowledge')"><span>📖</span>ความรู้</div>
+        <div class="nav-item" onclick="showScreen('profile')"><span>👤</span>โปรไฟล์</div>
+      </div>
+    </div>
+
+    <!-- Stretch Screen -->
+    <div id="stretch" class="screen">
+      <div class="header">
+        <button class="back-btn" onclick="showScreen('activities')">←</button>
+        <h2>ยืดเหยียดร่างกาย</h2>
+      </div>
+      <div class="stretch-content">
+        <p class="intro">เซตยืดเหยียดแนะนำสำหรับนักเรียน (5-10 นาที)<br>ทำช้า ๆ หายใจลึก ๆ ไม่ฝืน</p>
+        <div class="stretch-item">
+          <h4>1. ยืดคอ</h4>
+          <p>เอียงศีรษะไปด้านข้างช้า ๆ ค้าง 15-20 วินาที สลับข้าง</p>
+        </div>
+        <div class="stretch-item">
+          <h4>2. ยืดไหล่และแขน</h4>
+          <p>ดึงแขนข้างหนึ่งข้ามอก ใช้มืออีกข้างกดเบา ๆ ค้าง 20 วินาที</p>
+        </div>
+        <div class="stretch-item">
+          <h4>3. ยืดหลัง (Cat-Cow)</h4>
+          <p>คุกเข่า โก่งหลังขึ้น (แมว) แล้วแอ่นลง (วัว) ทำ 8 รอบช้า ๆ</p>
+        </div>
+        <div class="stretch-item">
+          <h4>4. ยืดขาและสะโพก</h4>
+          <p>ยืนแยกขา โน้มตัวไปด้านข้าง หรือนั่งยืดขาตรง</p>
+        </div>
+        <div class="stretch-item">
+          <h4>5. ยืดข้อมือ</h4>
+          <p>ยืดแขนออก งอข้อมือขึ้น-ลง เหมาะหลังใช้มือถือ/คอมพิวเตอร์นาน</p>
+        </div>
+        <p class="note">💡 ทำทุกวันหลังเรียน จะช่วยลดความเมื่อยและเครียดได้ดี</p>
+      </div>
+      <div class="bottom-nav">
+        <div class="nav-item" onclick="showScreen('home')"><span>🏠</span>หน้าแรก</div>
+        <div class="nav-item" onclick="showScreen('mood')"><span>📝</span>บันทึก</div>
+        <div class="nav-item active" onclick="showScreen('activities')"><span>🧘</span>กิจกรรม</div>
+        <div class="nav-item" onclick="showScreen('knowledge')"><span>📖</span>ความรู้</div>
+        <div class="nav-item" onclick="showScreen('profile')"><span>👤</span>โปรไฟล์</div>
+      </div>
+    </div>
+
+    <!-- Modal for Breathing / Meditation / Sounds -->
+    <div id="activity-modal" class="modal hidden">
+      <div class="modal-content">
+        <h3 id="modal-title">กิจกรรม</h3>
+        <p id="modal-message">กดเริ่มแล้วหายใจตามจังหวะ</p>
+        <div id="breath-circle" class="breath-circle hidden">หายใจเข้า</div>
+        <div id="timer-display" class="timer">05:00</div>
+        <div class="modal-buttons">
+          <button id="start-btn" class="btn-primary" onclick="toggleActivity()">เริ่ม / หยุด</button>
+          <button class="btn-secondary" onclick="showScreen('help'); closeModal()">ไปหน้าช่วยเหลือ</button>
+          <button class="btn-secondary" onclick="closeModal()">ปิด</button>
+        </div>
+        <div id="sound-controls" class="hidden">
+          <h4>เสียงธรรมชาติ</h4>
+          <button onclick="playSound('rain')">🌧️ เสียงฝน</button>
+          <p style="font-size:12px; margin-top:10px;">เสียงตัวอย่างสั้น ๆ (สามารถเพิ่มไฟล์เสียงอื่นได้ในโฟลเดอร์ assets/sounds)</p>
+          <audio id="rain-audio" src="assets/sounds/rain.mp3" loop></audio>
+        </div>
+      </div>
+    </div>
+
+    <!-- Knowledge -->
+    <div id="knowledge" class="screen">
+      <div class="header">
+        <button class="back-btn" onclick="showScreen('home')">←</button>
+        <h2>คลังความรู้</h2>
+      </div>
+      <div class="search-bar">
+        <input type="text" placeholder="ค้นหาบทความ...">
+      </div>
+      <div class="knowledge-list">
+        <div class="knowledge-card" onclick="showKnowledge('depression')">
+          <div class="kn-icon">🧠</div>
+          <div>
+            <h4>รู้จักภาวะซึมเศร้า</h4>
+            <p>อาการ สาเหตุ และการรับมือ</p>
+          </div>
+        </div>
+        <div class="knowledge-card" onclick="showKnowledge('mental-health-tips')">
+          <div class="kn-icon">🌱</div>
+          <div>
+            <h4>10 วิธีดูแลสุขภาพจิต</h4>
+            <p>ในชีวิตประจำวัน</p>
+          </div>
+        </div>
+        <div class="knowledge-card" onclick="showKnowledge('stress-signs')">
+          <div class="kn-icon">👨‍👩‍👧</div>
+          <div>
+            <h4>สัญญาณเตือนว่าคุณกำลังเครียดมากเกินไป</h4>
+          </div>
+        </div>
+        <div class="knowledge-card" onclick="showKnowledge('help-friend')">
+          <div class="kn-icon">🤝</div>
+          <div>
+            <h4>วิธีช่วยเพื่อนให้รู้สึกดี</h4>
+          </div>
+        </div>
+        <div class="knowledge-card" onclick="showKnowledge('eq')">
+          <div class="kn-icon">💜</div>
+          <div>
+            <h4>EQ — ความฉลาดทางอารมณ์</h4>
+            <p>รู้จัก เข้าใจ และจัดการอารมณ์ของตัวเอง</p>
+          </div>
+        </div>
+        <div class="knowledge-card" onclick="showKnowledge('self-esteem')">
+          <div class="kn-icon">🌟</div>
+          <div>
+            <h4>Self-esteem — การเห็นคุณค่าในตัวเอง</h4>
+            <p>ยอมรับตัวเองอย่างเหมาะสม</p>
+          </div>
+        </div>
+        <div class="knowledge-card" onclick="showKnowledge('mindfulness')">
+          <div class="kn-icon">🧘</div>
+          <div>
+            <h4>Mindfulness — การมีสติอยู่กับปัจจุบัน</h4>
+            <p>ฝึกสังเกตความคิดและความรู้สึก</p>
+          </div>
+        </div>
+        <div class="knowledge-card" onclick="showKnowledge('burnout')">
+          <div class="kn-icon">🔥</div>
+          <div>
+            <h4>Burnout — ภาวะหมดไฟ</h4>
+            <p>สัญญาณและการรับมือ</p>
+          </div>
+        </div>
+        <div class="knowledge-card" onclick="showKnowledge('anxiety')">
+          <div class="kn-icon">😟</div>
+          <div>
+            <h4>Anxiety — ความวิตกกังวล</h4>
+            <p>เข้าใจและจัดการความกังวล</p>
+          </div>
+        </div>
+        <div class="knowledge-card" onclick="showKnowledge('emotional-intelligence')">
+          <div class="kn-icon">🧠</div>
+          <div>
+            <h4>Emotional Intelligence — การเข้าใจและจัดการอารมณ์</h4>
+            <p>ฝึกเข้าใจอารมณ์ตัวเองและผู้อื่น</p>
+          </div>
+        </div>
+      </div>
+      <div class="bottom-nav">
+        <div class="nav-item" onclick="showScreen('home')"><span>🏠</span>หน้าแรก</div>
+        <div class="nav-item" onclick="showScreen('mood')"><span>📝</span>บันทึก</div>
+        <div class="nav-item" onclick="showScreen('activities')"><span>🧘</span>กิจกรรม</div>
+        <div class="nav-item active" onclick="showScreen('knowledge')"><span>📖</span>ความรู้</div>
+        <div class="nav-item" onclick="showScreen('profile')"><span>👤</span>โปรไฟล์</div>
+      </div>
+    </div>
+
+    <!-- Knowledge Detail -->
+    <div id="knowledge-detail" class="screen">
+      <div class="header">
+        <button class="back-btn" onclick="showScreen('knowledge')">←</button>
+        <h2 id="detail-title">บทความ</h2>
+      </div>
+      <div id="detail-content" class="detail-content">
+        <!-- Content loaded by JS -->
+      </div>
+      <div class="bottom-nav">
+        <div class="nav-item" onclick="showScreen('home')"><span>🏠</span>หน้าแรก</div>
+        <div class="nav-item" onclick="showScreen('mood')"><span>📝</span>บันทึก</div>
+        <div class="nav-item" onclick="showScreen('activities')"><span>🧘</span>กิจกรรม</div>
+        <div class="nav-item active" onclick="showScreen('knowledge')"><span>📖</span>ความรู้</div>
+        <div class="nav-item" onclick="showScreen('profile')"><span>👤</span>โปรไฟล์</div>
+      </div>
+    </div>
+
+    <!-- Help -->
+    <div id="help" class="screen">
+      <div class="header">
+        <button class="back-btn" onclick="showScreen('home')">←</button>
+        <h2>ขอความช่วยเหลือ</h2>
+      </div>
+      <div class="help-list">
+        <div class="help-card">
+          <div class="help-icon">💬</div>
+          <div>
+            <h4>พูดคุยกับครูแนะแนว</h4>
+            <p>ติดต่อผ่านโรงเรียนของคุณ</p>
+          </div>
+        </div>
+        <div class="help-card" onclick="callHotline()" style="cursor:pointer;">
+          <div class="help-icon">📞</div>
+          <div>
+            <h4>สายด่วนสุขภาพจิต 1323</h4>
+            <p>ให้บริการ 24 ชั่วโมง (กดเพื่อโทร)</p>
+          </div>
+        </div>
+        <div class="help-card" onclick="showScreen('hospitals')" style="cursor:pointer;">
+          <div class="help-icon">🏥</div>
+          <div>
+            <h4>โรงพยาบาลใกล้คุณ</h4>
+            <p>โรงพยาบาลในจังหวัดนครศรีธรรมราช</p>
+          </div>
+        </div>
+        <div class="help-card" onclick="openOnlineHelp()" style="cursor:pointer;">
+          <div class="help-icon">🌐</div>
+          <div>
+            <h4>ช่องทางออนไลน์เพิ่มเติม</h4>
+            <p>เปิดลิงก์แนะนำ</p>
+          </div>
+        </div>
+      </div>
+      <div class="bottom-nav">
+        <div class="nav-item" onclick="showScreen('home')"><span>🏠</span>หน้าแรก</div>
+        <div class="nav-item" onclick="showScreen('mood')"><span>📝</span>บันทึก</div>
+        <div class="nav-item" onclick="showScreen('activities')"><span>🧘</span>กิจกรรม</div>
+        <div class="nav-item" onclick="showScreen('knowledge')"><span>📖</span>ความรู้</div>
+        <div class="nav-item" onclick="showScreen('profile')"><span>👤</span>โปรไฟล์</div>
+      </div>
+    </div>
+
+    <!-- Hospitals List -->
+    <div id="hospitals" class="screen">
+      <div class="header">
+        <button class="back-btn" onclick="showScreen('help')">←</button>
+        <h2>โรงพยาบาลใกล้คุณ</h2>
+      </div>
+      <div class="help-list">
+        <div class="help-card" onclick="callNumber('075355676')" style="cursor:pointer;">
+          <div class="help-icon">🏥</div>
+          <div>
+            <h4>โรงพยาบาลนบพิตำ</h4>
+            <p>อำเภอนบพิตำ • โทร 075-355-676</p>
+          </div>
+        </div>
+        <div class="help-card" onclick="callNumber('075521333')" style="cursor:pointer;">
+          <div class="help-icon">🏥</div>
+          <div>
+            <h4>โรงพยาบาลท่าศาลา</h4>
+            <p>อำเภอท่าศาลา • โทร 075-521-333</p>
+          </div>
+        </div>
+        <div class="help-card" onclick="callNumber('075340250')" style="cursor:pointer;">
+          <div class="help-icon">🏥</div>
+          <div>
+            <h4>โรงพยาบาลมหาราชนครศรีธรรมราช</h4>
+            <p>อำเภอเมือง • โทร 075-340-250</p>
+          </div>
+        </div>
+        <div class="help-card" onclick="callNumber('075410100')" style="cursor:pointer;">
+          <div class="help-icon">🏥</div>
+          <div>
+            <h4>โรงพยาบาลทุ่งสง</h4>
+            <p>อำเภอทุ่งสง • โทร 075-410-100</p>
+          </div>
+        </div>
+        <div class="help-card" onclick="callNumber('075535630')" style="cursor:pointer;">
+          <div class="help-icon">🏥</div>
+          <div>
+            <h4>โรงพยาบาลสิชล</h4>
+            <p>อำเภอสิชล • โทร 075-535-630</p>
+          </div>
+        </div>
+      </div>
+      <div class="bottom-nav">
+        <div class="nav-item" onclick="showScreen('home')"><span>🏠</span>หน้าแรก</div>
+        <div class="nav-item" onclick="showScreen('mood')"><span>📝</span>บันทึก</div>
+        <div class="nav-item" onclick="showScreen('activities')"><span>🧘</span>กิจกรรม</div>
+        <div class="nav-item" onclick="showScreen('knowledge')"><span>📖</span>ความรู้</div>
+        <div class="nav-item" onclick="showScreen('profile')"><span>👤</span>โปรไฟล์</div>
+      </div>
+    </div>
+
+    <!-- AI Chat -->
+    <div id="ai-chat" class="screen">
+      <div class="header">
+        <button class="back-btn" onclick="showScreen('home')">←</button>
+        <h2>MindCare AI</h2>
+      </div>
+      <div class="chat-container" style="padding:10px 20px; height: calc(100% - 160px); overflow-y:auto; display:flex; flex-direction:column;">
+        <div id="chat-messages" style="flex:1; overflow-y:auto; margin-bottom:10px;">
+          <div class="chat-bubble ai" style="background:#f3e8ff; padding:12px; border-radius:16px; margin:8px 0; max-width:80%;">
+            สวัสดีค่ะ ฉันคือ MindCare AI ผู้ช่วยรับฟัง 💜<br>
+            เล่าความรู้สึกได้เลยนะ ฉันอยู่ตรงนี้<br>
+            <small style="color:#7c3aed;">* ไม่ใช่การวินิจฉัยทางการแพทย์ หากต้องการความช่วยเหลือเร่งด่วน โปรดติดต่อสายด่วน 1323 หรือผู้ใหญ่ที่ไว้ใจ</small>
+          </div>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <input type="text" id="chat-input" placeholder="พิมพ์ข้อความ..." style="flex:1; padding:12px; border-radius:25px; border:1px solid #e5e7eb;" onkeypress="if(event.key==='Enter') sendChat()">
+          <button class="btn-primary" onclick="sendChat()" style="padding:12px 20px; margin:0;">ส่ง</button>
+        </div>
+      </div>
+      <div class="bottom-nav">
+        <div class="nav-item" onclick="showScreen('home')"><span>🏠</span>หน้าแรก</div>
+        <div class="nav-item" onclick="showScreen('mood')"><span>📝</span>บันทึก</div>
+        <div class="nav-item" onclick="showScreen('activities')"><span>🧘</span>กิจกรรม</div>
+        <div class="nav-item" onclick="showScreen('knowledge')"><span>📖</span>ความรู้</div>
+        <div class="nav-item" onclick="showScreen('profile')"><span>👤</span>โปรไฟล์</div>
+      </div>
+    </div>
+
+    <!-- Profile -->
+    <div id="profile" class="screen">
+      <div class="header">
+        <h2>โปรไฟล์</h2>
+      </div>
+      <div class="profile-content">
+        <img src="school-logo.jpeg" alt="ตราโรงเรียน" class="profile-logo">
+        <h3 id="profile-name">นักเรียน MindCare</h3>
+        <p id="profile-class">โรงเรียนนบพิตำวิทยา</p>
+        <div class="profile-stats">
+          <div>บันทึกอารมณ์ <strong id="mood-count">0</strong> ครั้ง</div>
+          <div>ทำแบบประเมิน <strong>1</strong> ครั้ง</div>
+        </div>
+        <button class="btn-secondary" onclick="showScreen('stats')">ดูสถิติอารมณ์</button>
+        <button class="btn-secondary" onclick="showScreen('help')">ขอความช่วยเหลือ</button>
+        <button class="btn-secondary" onclick="logoutUser()">ออกจากระบบ</button>
+      </div>
+      <div class="bottom-nav">
+        <div class="nav-item" onclick="showScreen('home')"><span>🏠</span>หน้าแรก</div>
+        <div class="nav-item" onclick="showScreen('mood')"><span>📝</span>บันทึก</div>
+        <div class="nav-item" onclick="showScreen('activities')"><span>🧘</span>กิจกรรม</div>
+        <div class="nav-item" onclick="showScreen('knowledge')"><span>📖</span>ความรู้</div>
+        <div class="nav-item active" onclick="showScreen('profile')"><span>👤</span>โปรไฟล์</div>
+      </div>
+    </div>
+  </div>
+
+  
+<script>
+// MindCare App Logic
+// Storage wrapper (works even in sandbox/preview)
+const memoryStorage = {};
+function safeGetItem(key) {
+  try {
+    return localStorage.getItem(key);
+  } catch (e) {
+    return memoryStorage[key] || null;
+  }
+}
+function safeSetItem(key, value) {
+  try {
+    localStorage.setItem(key, value);
+  } catch (e) {
+    memoryStorage[key] = value;
+  }
+}
+function safeRemoveItem(key) {
+  try {
+    localStorage.removeItem(key);
+  } catch (e) {
+    delete memoryStorage[key];
+  }
+}
+
+var users = JSON.parse(safeGetItem('mindcare_users') || '[]');
+var currentUser = JSON.parse(safeGetItem('mindcare_currentUser') || 'null');
+let currentMood = null;
+let moodHistory = [];
+let assessmentAnswers = [];
+
+function loadUserMoods() {
+  if (currentUser) {
+    moodHistory = JSON.parse(safeGetItem('mindcare_moods_' + currentUser.id) || '[]');
+  } else {
+    moodHistory = [];
+  }
+}
+
+function saveUserMoods() {
+  if (currentUser) {
+    safeSetItem('mindcare_moods_' + currentUser.id, JSON.stringify(moodHistory));
+  }
+}
+
+function showScreen(screenId) {
+  // Protect main screens
+  const protectedScreens = ['home', 'mood', 'stats', 'assessment', 'activities', 'stretch', 'knowledge', 'knowledge-detail', 'help', 'hospitals', 'profile', 'ai-chat'];
+  if (protectedScreens.includes(screenId) && !currentUser) {
+    alert('กรุณาเข้าสู่ระบบก่อน');
+    screenId = 'login';
+  }
+  
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  const screenEl = document.getElementById(screenId);
+  if (screenEl) screenEl.classList.add('active');
+  
+  // Update bottom nav active state
+  document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+  const navMap = {
+    'home': 0,
+    'mood': 1,
+    'activities': 2,
+    'knowledge': 3,
+    'profile': 4
+  };
+  if (navMap[screenId] !== undefined) {
+    const navs = document.querySelectorAll('.bottom-nav .nav-item');
+    if (navs[navMap[screenId]]) navs[navMap[screenId]].classList.add('active');
+  }
+  
+  if (screenId === 'profile') {
+    updateProfileStats();
+  }
+  if (screenId === 'stats') {
+    drawMoodChart();
+  }
+  if (screenId === 'home') {
+    updateGreeting();
+  }
+}
+
+function selectMood(element) {
+  document.querySelectorAll('.mood-item').forEach(item => item.classList.remove('selected'));
+  element.classList.add('selected');
+  currentMood = element.dataset.mood;
+}
+
+function saveMood() {
+  if (!currentUser) {
+    alert('กรุณาเข้าสู่ระบบก่อน');
+    return;
+  }
+  if (!currentMood) {
+    alert('กรุณาเลือกอารมณ์ก่อนบันทึก');
+    return;
+  }
+  const note = document.getElementById('mood-note').value.trim();
+  const goodThings = document.getElementById('good-things').value.trim();
+  const entry = {
+    mood: currentMood,
+    note: note,
+    goodThings: goodThings,
+    date: new Date().toISOString()
+  };
+  moodHistory.push(entry);
+  saveUserMoods();
+  
+  alert('บันทึกอารมณ์เรียบร้อยแล้ว 💜');
+  document.getElementById('mood-note').value = '';
+  document.getElementById('good-things').value = '';
+  document.querySelectorAll('.mood-item').forEach(item => item.classList.remove('selected'));
+  currentMood = null;
+  showScreen('home');
+}
+
+function updateProfileStats() {
+  const count = moodHistory.length;
+  const el = document.getElementById('mood-count');
+  if (el) el.textContent = count;
+  
+  if (currentUser) {
+    document.getElementById('profile-name').textContent = currentUser.name;
+    document.getElementById('profile-class').textContent = `${currentUser.class} ห้อง ${currentUser.room} • โรงเรียนนบพิตำวิทยา`;
+  }
+  
+  // Progress tracking
+  let progressEl = document.getElementById('progress-info');
+  if (!progressEl) {
+    const stats = document.querySelector('.profile-stats');
+    if (stats) {
+      progressEl = document.createElement('div');
+      progressEl.id = 'progress-info';
+      progressEl.className = 'progress-card';
+      stats.parentNode.insertBefore(progressEl, stats.nextSibling);
+    }
+  }
+  if (progressEl) {
+    const prog = calculateProgress();
+    progressEl.innerHTML = `<strong class="trend-${prog.trend}">การพัฒนาทางจิตใจ</strong><br>${prog.text}`;
+  }
+}
+
+function updateGreeting() {
+  if (currentUser) {
+    const h2 = document.querySelector('.greeting h2');
+    if (h2) h2.textContent = `สวัสดี, ${currentUser.name}`;
+  }
+}
+
+function registerUser() {
+  const name = document.getElementById('reg-name').value.trim();
+  const classLevel = document.getElementById('reg-class').value;
+  const room = document.getElementById('reg-room').value.trim();
+  const password = document.getElementById('reg-password').value;
+  const confirm = document.getElementById('reg-confirm').value;
+
+  if (!name || !classLevel || !room || !password) {
+    alert('กรุณากรอกข้อมูลให้ครบถ้วน');
+    return;
+  }
+  if (password !== confirm) {
+    alert('รหัสผ่านไม่ตรงกัน กรุณาตรวจสอบอีกครั้ง');
+    return;
+  }
+  if (password.length < 4) {
+    alert('รหัสผ่านควรมีอย่างน้อย 4 ตัวอักษร');
+    return;
+  }
+
+  const exists = users.find(u => u.name === name && u.class === classLevel && u.room === room);
+  if (exists) {
+    alert('มีผู้ใช้คนนี้ลงทะเบียนไว้แล้ว กรุณาเข้าสู่ระบบ');
+    showScreen('login');
+    return;
+  }
+
+  const newUser = {
+    id: Date.now().toString(),
+    name,
+    class: classLevel,
+    room,
+    password, // เก็บแบบ plain สำหรับการใช้งาน local (โปรดทราบว่าไม่ปลอดภัยสำหรับ production)
+    createdAt: new Date().toISOString()
+  };
+  users.push(newUser);
+  safeSetItem('mindcare_users', JSON.stringify(users));
+  
+  // ลงทะเบียนเสร็จแล้วเข้าสู่ระบบอัตโนมัติ
+  currentUser = newUser;
+  safeSetItem('mindcare_currentUser', JSON.stringify(currentUser));
+  loadUserMoods();
+  updateGreeting();
+  
+  alert('ลงทะเบียนสำเร็จ! 💜\nยินดีต้อนรับ ' + name);
+  
+  // Clear form
+  document.getElementById('reg-name').value = '';
+  document.getElementById('reg-class').value = '';
+  document.getElementById('reg-room').value = '';
+  document.getElementById('reg-password').value = '';
+  document.getElementById('reg-confirm').value = '';
+  
+  showScreen('home');
+}
+
+function loginUser() {
+  const name = document.getElementById('login-name').value.trim();
+  const classLevel = document.getElementById('login-class').value;
+  const room = document.getElementById('login-room').value.trim();
+  const password = document.getElementById('login-password').value;
+
+  if (!name || !classLevel || !room || !password) {
+    alert('กรุณากรอกข้อมูลให้ครบ');
+    return;
+  }
+
+  const user = users.find(u => 
+    u.name === name && 
+    u.class === classLevel && 
+    u.room === room && 
+    u.password === password
+  );
+
+  if (user) {
+    currentUser = user;
+    safeSetItem('mindcare_currentUser', JSON.stringify(currentUser));
+    loadUserMoods();
+    alert(`เข้าสู่ระบบสำเร็จ!\nยินดีต้อนรับ ${name} 💜`);
+    updateGreeting();
+    showScreen('home');
+    // Clear form
+    document.getElementById('login-name').value = '';
+    document.getElementById('login-password').value = '';
+  } else {
+    alert('ข้อมูลไม่ถูกต้อง\nกรุณาตรวจสอบชื่อ ชั้น ห้อง และรหัสผ่านอีกครั้ง');
+  }
+}
+
+function logoutUser() {
+  currentUser = null;
+  safeRemoveItem('mindcare_currentUser');
+  moodHistory = [];
+  alert('ออกจากระบบแล้ว');
+  showScreen('splash');
+}
+
+// Help functions
+function callHotline() {
+  window.location.href = 'tel:1323';
+}
+
+function callNumber(number) {
+  window.location.href = 'tel:' + number;
+}
+
+function openOnlineHelp() {
+  window.open('https://www.dmh.go.th/', '_blank');
+}
+
+// Initialize
+document.addEventListener('DOMContentLoaded', () => {
+  if (currentUser) {
+    loadUserMoods();
+    updateGreeting();
+    showScreen('home');
+  } else {
+    showScreen('splash');
+  }
+});
+
+// แบบประเมินสุขภาพจิต 30 ข้อ (5 ด้าน)
+const assessmentQuestions = [
+  "", // index 0 unused
+  "1. ฉันสามารถควบคุมอารมณ์ของตัวเองได้เมื่อเกิดความไม่พอใจ",
+  "2. เมื่อฉันรู้สึกเศร้า ฉันสามารถหาวิธีทำให้ตัวเองรู้สึกดีขึ้นได้",
+  "3. ฉันมักจะหงุดหงิดหรือโมโหกับเรื่องเล็กน้อย",
+  "4. ฉันสามารถยอมรับความผิดพลาดของตัวเองได้",
+  "5. เมื่อเจอเหตุการณ์ที่ไม่เป็นไปตามคาด ฉันสามารถตั้งสติได้",
+  "6. ฉันมักเก็บความรู้สึกไม่สบายใจไว้คนเดียว",
+  "7. ฉันรู้สึกกดดันกับการเรียนหรือสิ่งที่ต้องรับผิดชอบ",
+  "8. ฉันมักคิดมากเกี่ยวกับเรื่องที่ยังไม่เกิดขึ้น",
+  "9. ฉันรู้สึกเหนื่อยล้าทางจิตใจแม้ไม่ได้ทำกิจกรรมหนัก",
+  "10. ฉันสามารถจัดการกับปัญหาที่เข้ามาในชีวิตได้",
+  "11. ฉันรู้สึกว่ามีเรื่องมากมายจนไม่รู้ว่าจะเริ่มแก้ไขจากตรงไหน",
+  "12. ฉันสามารถผ่อนคลายและพักผ่อนโดยไม่รู้สึกกังวลกับสิ่งต่าง ๆ",
+  "13. ฉันรู้สึกว่าตัวเองมีคุณค่าและมีความสำคัญ",
+  "14. ฉันกล้าที่จะแสดงความคิดเห็นของตัวเอง",
+  "15. ฉันมักเปรียบเทียบตัวเองกับคนอื่นจนรู้สึกด้อยกว่า",
+  "16. ฉันสามารถยอมรับข้อดีและข้อเสียของตัวเองได้",
+  "17. ฉันเชื่อว่าตัวเองสามารถพัฒนาความสามารถให้ดีขึ้นได้",
+  "18. ฉันมักตำหนิตัวเองเมื่อทำสิ่งต่าง ๆ ไม่สำเร็จ",
+  "19. ฉันรู้สึกสบายใจเมื่อได้พูดคุยกับคนที่ไว้ใจ",
+  "20. ฉันสามารถบอกความรู้สึกของตัวเองให้ผู้อื่นเข้าใจได้",
+  "21. ฉันรู้สึกว่าตัวเองไม่มีใครเข้าใจ",
+  "22. เมื่อมีปัญหา ฉันกล้าขอความช่วยเหลือจากผู้อื่น",
+  "23. ฉันสามารถรับฟังความคิดเห็นที่แตกต่างจากตัวเองได้",
+  "24. ฉันรู้สึกโดดเดี่ยวแม้จะอยู่ท่ามกลางผู้คน",
+  "25. ฉันสามารถจดจ่อกับสิ่งที่กำลังทำอยู่ได้",
+  "26. ฉันรู้จักแบ่งเวลาให้กับการเรียน การพักผ่อน และสิ่งที่ชอบ",
+  "27. เมื่อเจอปัญหา ฉันพยายามหาทางแก้ไขมากกว่าหลีกหนี",
+  "28. ฉันมีเวลาให้กับกิจกรรมที่ทำให้ตัวเองมีความสุข",
+  "29. ฉันสามารถปล่อยวางเรื่องที่ไม่สามารถควบคุมได้",
+  "30. ฉันใส่ใจดูแลสุขภาพกายและสุขภาพใจของตัวเอง"
+];
+
+const assessmentOptions = [
+  "ไม่เคยเลย (0)",
+  "เป็นบางครั้ง (1)",
+  "เป็นบ่อยครั้ง (2)",
+  "เป็นประจำ (3)"
+];
+
+const reverseQuestions = [3, 6, 8, 9, 11, 15, 18, 21, 24];
+
+const categories = [
+  "ความมั่นคงทางอารมณ์",
+  "ความเครียดและความกังวล",
+  "การเห็นคุณค่าในตนเอง",
+  "ความสัมพันธ์กับผู้อื่น",
+  "การจัดการชีวิตและการมีสติ"
+];
+
+function startAssessment() {
+  document.querySelector('.assessment-intro').classList.add('hidden');
+  const container = document.getElementById('assessment-questions');
+  container.classList.remove('hidden');
+  container.innerHTML = '';
+  
+  assessmentAnswers = [];
+  
+  for (let i = 1; i <= 30; i++) {
+    const card = document.createElement('div');
+    card.className = 'question-card';
+    card.innerHTML = `
+      <h4>${assessmentQuestions[i]}</h4>
+      <div class="options">
+        ${assessmentOptions.map((opt, idx) => `
+          <label>
+            <input type="radio" name="q${i}" value="${idx}" onchange="saveAnswer(${i}, ${idx})">
+            ${opt}
+          </label>
+        `).join('')}
+      </div>
+    `;
+    container.appendChild(card);
+  }
+  
+  const submitBtn = document.createElement('button');
+  submitBtn.className = 'btn-primary';
+  submitBtn.textContent = 'ดูผลการประเมิน';
+  submitBtn.onclick = calculateResult;
+  submitBtn.style.margin = '20px';
+  container.appendChild(submitBtn);
+}
+
+function saveAnswer(qNum, value) {
+  assessmentAnswers[qNum - 1] = value;
+}
+
+function calculateResult() {
+  if (assessmentAnswers.filter(a => a !== undefined).length < 30) {
+    alert('กรุณาตอบครบทุกข้อ (30 ข้อ)');
+    return;
+  }
+
+  // Reverse negative questions
+  const adjustedAnswers = assessmentAnswers.map((score, index) => {
+    const questionNumber = index + 1;
+    return reverseQuestions.includes(questionNumber) ? 3 - score : score;
+  });
+
+  const totalScore = adjustedAnswers.reduce((sum, score) => sum + score, 0);
+
+  // Total level
+  let level = '';
+  let levelColor = '';
+  let advice = '';
+  if (totalScore <= 30) {
+    level = 'ควรดูแลเป็นพิเศษ';
+    levelColor = '#ef4444';
+    advice = 'อาจมีหลายด้านที่ต้องการการดูแล ควรให้ความสำคัญกับความรู้สึกของตัวเอง และพูดคุยกับคนที่ไว้ใจ หรือครูแนะแนว';
+  } else if (totalScore <= 50) {
+    level = 'ควรใส่ใจสุขภาพใจ';
+    levelColor = '#f59e0b';
+    advice = 'อาจมีความเครียดหรือความรู้สึกบางอย่างที่ส่งผลต่อชีวิตประจำวัน ควรหาวิธีผ่อนคลายและดูแลตัวเองอย่างสม่ำเสมอ';
+  } else if (totalScore <= 70) {
+    level = 'สุขภาพใจค่อนข้างดี';
+    levelColor = '#3b82f6';
+    advice = 'โดยรวมมีทักษะในการดูแลอารมณ์และจัดการชีวิตได้ดี แต่ยังสามารถพัฒนาบางด้านได้ ลองทำกิจกรรมที่ชอบและพักผ่อนให้เพียงพอ';
+  } else {
+    level = 'สุขภาพใจอยู่ในเกณฑ์ดี';
+    levelColor = '#10b981';
+    advice = 'มีแนวโน้มที่จะรับมือกับอารมณ์และสถานการณ์ต่าง ๆ ได้ดี ควรรักษาพฤติกรรมการดูแลตัวเองอย่างต่อเนื่อง';
+  }
+
+  // Category scores
+  const categoryResults = categories.map((name, index) => {
+    const start = index * 6;
+    const score = adjustedAnswers.slice(start, start + 6).reduce((sum, value) => sum + value, 0);
+    let catLevel = '';
+    let catColor = '';
+    if (score <= 6) {
+      catLevel = 'ควรได้รับการดูแล';
+      catColor = '#ef4444';
+    } else if (score <= 12) {
+      catLevel = 'ระดับปานกลาง';
+      catColor = '#f59e0b';
+    } else {
+      catLevel = 'ระดับดี';
+      catColor = '#10b981';
+    }
+    return { name, score, level: catLevel, color: catColor };
+  });
+
+  // Build category HTML
+  const categoryHTML = categoryResults.map(cat => `
+    <div style="margin:16px 0;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+        <span style="font-weight:600; color:#1f2937;">${cat.name}</span>
+        <span style="font-weight:700; color:#374151;">${cat.score}/18</span>
+      </div>
+      <div style="background:#f3f4f6; border-radius:10px; height:10px; overflow:hidden;">
+        <div style="width:${(cat.score / 18) * 100}%; height:100%; background:${cat.color}; border-radius:10px;"></div>
+      </div>
+      <div style="font-size:13px; color:${cat.color}; margin-top:4px;">${cat.level}</div>
+    </div>
+  `).join('');
+
+  document.getElementById('assessment-questions').classList.add('hidden');
+  const resultDiv = document.getElementById('assessment-result');
+  resultDiv.classList.remove('hidden');
+  resultDiv.innerHTML = `
+    <div class="result-box" style="text-align:left; padding:20px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <h3 style="margin:0; color:#1f2937;">ผลประเมินสุขภาพใจของคุณ</h3>
+        <span style="background:#ecfdf5; color:#059669; font-size:12px; padding:4px 10px; border-radius:20px;">ตัวอย่างผลลัพธ์</span>
+      </div>
+      <div style="font-size:42px; font-weight:700; color:${levelColor}; margin:10px 0 4px;">${totalScore} <span style="font-size:24px; color:#6b7280;">/ 90</span></div>
+      <div style="font-size:18px; font-weight:600; color:${levelColor}; margin-bottom:6px;">${level}</div>
+      <p style="font-size:13px; color:#9ca3af; margin-bottom:20px;">ผลจำลองเพื่อแสดงหน้าตาผลลัพธ์</p>
+      
+      <hr style="border:none; border-top:1px solid #f3e8ff; margin:15px 0;">
+      
+      ${categoryHTML}
+      
+      <div style="background:#faf5ff; border-radius:16px; padding:16px; margin-top:20px;">
+        <h4 style="color:#7c3aed; margin-bottom:8px;">คำแนะนำจาก MindCare</h4>
+        <p style="color:#4b5563; line-height:1.6; font-size:14px;">${advice}</p>
+      </div>
+      
+      <p style="font-size:12px; color:#9ca3af; margin-top:20px; text-align:center;">
+        * ผลนี้เป็นการคัดกรองเบื้องต้นเท่านั้น ไม่ใช่การวินิจฉัยทางการแพทย์<br>
+        หากกังวล ควรปรึกษาผู้เชี่ยวชาญหรือโทรสายด่วน 1323
+      </p>
+      <div style="display:flex; flex-direction:column; gap:10px; margin-top:15px;">
+        <button class="btn-primary" onclick="showScreen('help')">ดูช่องทางช่วยเหลือ</button>
+        <button class="btn-secondary" onclick="location.reload()">ทำแบบประเมินอีกครั้ง</button>
+      </div>
+    </div>
+  `;
+}
+
+let currentChartPeriod = 'week';
+
+function setChartPeriod(period, el) {
+  currentChartPeriod = period;
+  document.querySelectorAll('.tabs .tab').forEach(t => t.classList.remove('active'));
+  if (el) el.classList.add('active');
+  drawMoodChart();
+}
+
+function drawMoodChart() {
+  const canvas = document.getElementById('moodChart');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  
+  if (!moodHistory || moodHistory.length === 0) {
+    ctx.fillStyle = '#6b7280';
+    ctx.font = '14px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('ยังไม่มีข้อมูลอารมณ์', canvas.width / 2, canvas.height / 2);
+    updateMoodSummary();
+    return;
+  }
+  
+  const now = new Date();
+  let daysBack = 7;
+  if (currentChartPeriod === 'month') daysBack = 30;
+  if (currentChartPeriod === 'year') daysBack = 365;
+  
+  const cutoff = new Date(now.getTime() - daysBack * 24 * 60 * 60 * 1000);
+  const filtered = moodHistory.filter(m => new Date(m.date) >= cutoff);
+  
+  if (filtered.length === 0) {
+    ctx.fillStyle = '#6b7280';
+    ctx.font = '14px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('ไม่มีข้อมูลในช่วงเวลานี้', canvas.width / 2, canvas.height / 2);
+    updateMoodSummary();
+    return;
+  }
+  
+  // Group by day and average score
+  const dayMap = {};
+  filtered.forEach(m => {
+    const d = new Date(m.date);
+    const key = d.toISOString().slice(0, 10);
+    const score = moodScores[m.mood] || 3;
+    if (!dayMap[key]) dayMap[key] = [];
+    dayMap[key].push(score);
+  });
+  
+  const days = Object.keys(dayMap).sort();
+  const averages = days.map(d => {
+    const arr = dayMap[d];
+    return arr.reduce((a, b) => a + b, 0) / arr.length;
+  });
+  
+  if (averages.length === 0) return;
+  
+  const maxScore = 5;
+  const padding = 30;
+  const chartWidth = canvas.width - padding * 2;
+  const chartHeight = canvas.height - padding * 2;
+  const barWidth = Math.min(30, chartWidth / averages.length - 5);
+  
+  ctx.fillStyle = '#8b5cf6';
+  averages.forEach((avg, i) => {
+    const x = padding + i * (chartWidth / averages.length);
+    const h = (avg / maxScore) * chartHeight;
+    ctx.fillRect(x, canvas.height - padding - h, barWidth, h);
+  });
+  
+  // Labels
+  ctx.fillStyle = '#6b7280';
+  ctx.font = '10px sans-serif';
+  ctx.textAlign = 'center';
+  days.forEach((d, i) => {
+    if (averages.length <= 10 || i % Math.ceil(averages.length / 7) === 0) {
+      const x = padding + i * (chartWidth / averages.length) + barWidth / 2;
+      const label = d.slice(5); // MM-DD
+      ctx.fillText(label, x, canvas.height - 5);
+    }
+  });
+  
+  // Trend text
+  if (averages.length >= 2) {
+    const first = averages[0];
+    const last = averages[averages.length - 1];
+    const trend = last > first + 0.3 ? 'ดีขึ้น' : last < first - 0.3 ? 'ลดลง' : 'คงที่';
+    ctx.fillStyle = trend === 'ดีขึ้น' ? '#10b981' : trend === 'ลดลง' ? '#ef4444' : '#f59e0b';
+    ctx.font = 'bold 13px sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillText('แนวโน้ม: ' + trend, 10, 20);
+  }
+  updateMoodSummary();
+}
+
+// Activity Modal Logic
+let activityInterval = null;
+let activityTimer = null;
+let isActivityRunning = false;
+let currentActivity = null;
+let timeLeft = 300; // default 5 min
+
+function openBreathing() {
+  currentActivity = 'breathing';
+  document.getElementById('modal-title').textContent = 'ฝึกหายใจ';
+  document.getElementById('modal-message').textContent = 'ไม่เป็นไรนะ วันแบบนี้เกิดขึ้นได้\nกดเริ่มแล้วหายใจตามจังหวะ';
+  document.getElementById('breath-circle').classList.remove('hidden');
+  document.getElementById('sound-controls').classList.add('hidden');
+  document.getElementById('timer-display').textContent = '04:00';
+  timeLeft = 240;
+  openModal();
+}
+
+function openMeditation() {
+  currentActivity = 'meditation';
+  document.getElementById('modal-title').textContent = 'สมาธิสั้น ๆ';
+  document.getElementById('modal-message').textContent = 'นั่งสบาย ๆ หลับตา โฟกัสที่ลมหายใจ\nทำ 5 นาที';
+  document.getElementById('breath-circle').classList.remove('hidden');
+  document.getElementById('sound-controls').classList.add('hidden');
+  document.getElementById('timer-display').textContent = '05:00';
+  timeLeft = 300;
+  openModal();
+}
+
+function openSounds() {
+  currentActivity = 'sounds';
+  document.getElementById('modal-title').textContent = 'เสียงผ่อนคลาย';
+  document.getElementById('modal-message').textContent = 'เลือกเสียงธรรมชาติฟังเบา ๆ';
+  document.getElementById('breath-circle').classList.add('hidden');
+  document.getElementById('sound-controls').classList.remove('hidden');
+  document.getElementById('timer-display').style.display = 'none';
+  openModal();
+}
+
+function openModal() {
+  document.getElementById('activity-modal').classList.remove('hidden');
+  isActivityRunning = false;
+  document.getElementById('start-btn').textContent = 'เริ่ม / หยุด';
+}
+
+function closeModal() {
+  stopActivity();
+  document.getElementById('activity-modal').classList.add('hidden');
+  document.getElementById('timer-display').style.display = 'block';
+  const audio = document.getElementById('rain-audio');
+  if (audio) audio.pause();
+}
+
+function toggleActivity() {
+  if (isActivityRunning) {
+    stopActivity();
+  } else {
+    startActivity();
+  }
+}
+
+function startActivity() {
+  isActivityRunning = true;
+  document.getElementById('start-btn').textContent = 'หยุด';
+  if (currentActivity === 'breathing' || currentActivity === 'meditation') {
+    startBreathingGuide();
+    startCountdown();
+  }
+}
+
+function stopActivity() {
+  isActivityRunning = false;
+  document.getElementById('start-btn').textContent = 'เริ่ม / หยุด';
+  if (activityInterval) clearInterval(activityInterval);
+  if (activityTimer) clearInterval(activityTimer);
+  activityInterval = null;
+  activityTimer = null;
+  const circle = document.getElementById('breath-circle');
+  if (circle) {
+    circle.classList.remove('inhale', 'exhale');
+    circle.textContent = 'หายใจเข้า';
+  }
+}
+
+function startBreathingGuide() {
+  let phase = 0; // 0 inhale, 1 hold, 2 exhale, 3 hold
+  const circle = document.getElementById('breath-circle');
+  const phases = [
+    { text: 'หายใจเข้า', class: 'inhale', duration: 4000 },
+    { text: 'กลั้น', class: '', duration: 2000 },
+    { text: 'หายใจออก', class: 'exhale', duration: 4000 },
+    { text: 'พัก', class: '', duration: 2000 }
+  ];
+
+  function nextPhase() {
+    if (!isActivityRunning) return;
+    const p = phases[phase % phases.length];
+    circle.textContent = p.text;
+    circle.className = 'breath-circle ' + p.class;
+    phase++;
+    activityInterval = setTimeout(nextPhase, p.duration);
+  }
+  nextPhase();
+}
+
+function startCountdown() {
+  activityTimer = setInterval(() => {
+    if (!isActivityRunning || timeLeft <= 0) {
+      if (timeLeft <= 0) {
+        alert('เสร็จสิ้นแล้ว! รู้สึกดีขึ้นไหม? 💜');
+        closeModal();
+      }
+      clearInterval(activityTimer);
+      return;
+    }
+    timeLeft--;
+    const min = Math.floor(timeLeft / 60).toString().padStart(2, '0');
+    const sec = (timeLeft % 60).toString().padStart(2, '0');
+    document.getElementById('timer-display').textContent = `${min}:${sec}`;
+  }, 1000);
+}
+
+function playSound(type) {
+  const audio = document.getElementById('rain-audio');
+  if (audio) {
+    if (audio.paused) {
+      audio.play();
+    } else {
+      audio.pause();
+    }
+  }
+}
+
+// Knowledge Content
+const knowledgeData = {
+  depression: {
+    title: "รู้จักภาวะซึมเศร้า",
+    html: `
+      <p>ภาวะซึมเศร้า (Depression) เป็นภาวะทางสุขภาพจิตที่ส่งผลกระทบต่ออารมณ์ ความคิด พฤติกรรม และร่างกาย ไม่ใช่เพียงแค่อาการเศร้าหรือเสียใจชั่วคราว แต่เป็นภาวะที่ต้องการความเข้าใจและการดูแลอย่างเหมาะสม</p>
+      <h3>อาการที่พบบ่อย:</h3>
+      <ul>
+        <li>รู้สึกเศร้า ท้อแท้ ว่างเปล่า หรือหงุดหงิดง่ายติดต่อกันเป็นเวลานาน (มักเกิน 2 สัปดาห์ขึ้นไป)</li>
+        <li>หมดความสนใจหรือความสุขในการทำกิจกรรมที่เคยชอบ</li>
+        <li>การนอนหลับเปลี่ยนแปลง เช่น นอนไม่หลับ หลับๆ ตื่นๆ หรือนอนมากเกินไป</li>
+        <li>ความอยากอาหารเปลี่ยนแปลง น้ำหนักลดลงหรือเพิ่มขึ้นอย่างชัดเจน</li>
+        <li>อ่อนเพลีย ไม่มีแรง รู้สึกเหนื่อยล้าตลอดเวลาแม้ไม่ได้ทำอะไรหนัก</li>
+        <li>สมาธิสั้นลง ตัดสินใจได้ยากขึ้น รู้สึกไร้ค่า หรือโทษตัวเอง</li>
+      </ul>
+      <h3>สาเหตุ:</h3>
+      <p>เกิดจากหลายปัจจัยร่วมกัน เช่น ความไม่สมดุลของสารเคมีในสมอง (สารสื่อประสาท) พันธุกรรม ความเครียดสะสม การเผชิญเหตุการณ์กระทบกระเทือนจิตใจอย่างรุนแรง หรือความกดดันในชีวิตประจำวัน</p>
+      <h3>การรับมือ:</h3>
+      <ul>
+        <li>เปิดใจพูดคุยกับคนที่ไว้ใจ เช่น ครอบครัว เพื่อนสนิท หรือครูแนะแนว</li>
+        <li>พยายามรักษาเวลาในการนอนและการกินให้เป็นปกติ</li>
+        <li>แบ่งเป้าหมายเล็กๆ ในแต่ละวัน ไม่กดดันตัวเองมากเกินไป</li>
+        <li>ปรึกษาผู้เชี่ยวชาญ เช่น จิตแพทย์ หรือนักจิตวิทยา เพื่อรับคำแนะนำและการรักษาที่ตรงจุด</li>
+      </ul>
+    `
+  },
+  "mental-health-tips": {
+    title: "10 วิธีดูแลสุขภาพจิต",
+    html: `
+      <ol>
+        <li><strong>นอนหลับให้เพียงพอ:</strong> เข้านอนและตื่นนอนให้เป็นเวลา เพื่อให้สมองและอารมณ์ได้ฟื้นฟูเต็มที่</li>
+        <li><strong>ขยับร่างกายสม่ำเสมอ:</strong> ออกกำลังกายเบาๆ เดินเล่น หรือยืดเหยียดวันละ 20–30 นาที เพื่อกระตุ้นสารแห่งความสุข</li>
+        <li><strong>กินอาหารที่มีประโยชน์:</strong> ลดน้ำตาลและคาเฟอีนที่มากเกินไป ซึ่งอาจกระตุ้นความวิตกกังวล</li>
+        <li><strong>ฝึกหายใจลึกๆ หรือทำสมาธิ:</strong> ใช้เวลา 5–10 นาทีอยู่กับลมหายใจ ช่วยดึงสติกลับมาอยู่กับปัจจุบัน</li>
+        <li><strong>จำกัดเวลาเล่นโซเชียลมีเดีย:</strong> พักจากหน้าจอและลดการเปรียบเทียบตัวเองกับผู้อื่น</li>
+        <li><strong>ทำกิจกรรมที่ชอบ:</strong> ฟังเพลง วาดรูป อ่านหนังสือ หรือทำงานอดิเรกที่ช่วยให้รู้สึกผ่อนคลาย</li>
+        <li><strong>เขียนบันทึกความรู้สึก (Journaling):</strong> ระบายความคิดลงในสมุด หรือเขียนเรื่องดีๆ เล็กน้อยที่เกิดขึ้นในแต่ละวัน</li>
+        <li><strong>พูดคุยกับคนรอบข้าง:</strong> รักษาความสัมพันธ์ที่ดีกับเพื่อนและครอบครัว ไม่เก็บทุกอย่างไว้คนเดียว</li>
+        <li><strong>รู้จักปฏิเสธเมื่อไม่ไหว:</strong> จัดลำดับความสำคัญ และไม่รับภาระที่เกินกำลังของตัวเอง</li>
+        <li><strong>ใจดีกับตัวเอง:</strong> ยอมรับความผิดพลาดว่าเป็นเรื่องปกติ และให้อภัยตัวเอง</li>
+      </ol>
+    `
+  },
+  "stress-signs": {
+    title: "สัญญาณเตือนว่าคุณกำลังเครียดมากเกินไป",
+    html: `
+      <p>ความเครียดในระดับที่พอดีช่วยกระตุ้นให้เราตื่นตัว แต่หากสะสมมากเกินไป ร่างกายและจิตใจจะส่งสัญญาณเตือนออกมาดังนี้</p>
+      <h4>ด้านร่างกาย:</h4>
+      <p>ปวดศีรษะบ่อย ปวดตึงบริเวณคอ บ่า ไหล่ ปวดท้อง อาหารไม่ย่อย ใจสั่น เหนื่อยง่าย หรือป่วยบ่อยขึ้นเพราะภูมิคุ้มกันลดลง</p>
+      <h4>ด้านอารมณ์:</h4>
+      <p>หงุดหงิดง่าย ฉุนเฉียว โมโหกับเรื่องเล็กน้อย รู้สึกกระวนกระวายใจ วิตกกังวลตลอดเวลา หรือรู้สึกท้อแท้หมดกำลังใจ</p>
+      <h4>ด้านความคิด:</h4>
+      <p>คิดวนเวียนเรื่องเดิมซ้ำๆ ไม่มีสมาธิ หลงลืมง่าย ตัดสินใจเรื่องง่ายๆ ได้ช้าลง หรือมองทุกอย่างในแง่ลบ</p>
+      <h4>ด้านพฤติกรรม:</h4>
+      <p>พฤติกรรมการกินและการนอนเปลี่ยนไป แยกตัวออกจากสังคม ไม่อยากคุยกับใคร หรือผลัดวันประกันพรุ่งบ่อยขึ้น</p>
+    `
+  },
+  "help-friend": {
+    title: "วิธีช่วยเพื่อนให้รู้สึกดี",
+    html: `
+      <p>เมื่อเห็นเพื่อนกำลังเผชิญกับความเครียดหรือความทุกข์ใจ การอยู่เคียงข้างอย่างถูกวิธีจะช่วยให้เพื่อนรู้สึกปลอดภัยและไม่โดดเดี่ยว</p>
+      <ul>
+        <li><strong>รับฟังอย่างตั้งใจโดยไม่ตัดสิน:</strong> เปิดโอกาสให้เพื่อนได้ระบายเต็มที่ หลีกเลี่ยงการพูดแทรก สั่งสอน หรือรีบตัดสินว่าเรื่องของเพื่อนเป็นเรื่องเล็กน้อย</li>
+        <li><strong>หลีกเลี่ยงคำพูดที่บั่นทอนโดยไม่ตั้งใจ:</strong> เลี่ยงคำพูดอย่าง "แค่นี้เอง คิดมากไปน่า" หรือ "คนอื่นแย่กว่านี้ตั้งเยอะ" เพราะอาจทำให้เพื่อนรู้สึกผิดที่ตัวเองอ่อนแอ</li>
+        <li><strong>ใช้คำพูดที่แสดงความเข้าใจ:</strong> เช่น "เราอยู่ตรงนี้นะ" "เข้าใจเลยว่ามันหนักมาก" หรือ "อยากระบายอะไรบอกเราได้เสมอ"</li>
+        <li><strong>ชวนทำกิจกรรมเบาๆ ผ่อนคลาย:</strong> หากเพื่อนยังไม่อยากพูด อาจชวนไปเดินเล่น หาของอร่อยกิน หรือนั่งอยู่เป็นเพื่อนเงียบๆ เพื่อไม่ให้รู้สึกโดดเดี่ยว</li>
+        <li><strong>แนะนำให้ขอความช่วยเหลือเมื่อจำเป็น:</strong> หากสังเกตว่าเพื่อนมีอาการหนักขึ้นหรือเริ่มส่งผลต่อการใช้ชีวิตประจำวัน ชวนเพื่อนไปพูดคุยกับผู้ใหญ่ที่ไว้ใจ ครูแนะแนว หรือผู้เชี่ยวชาญด้านสุขภาพจิต (หรือโทรสายด่วนสุขภาพจิต 1323 ในประเทศไทย)</li>
+      </ul>
+    `
+  },
+  "eq": {
+    title: "EQ — ความฉลาดทางอารมณ์",
+    html: `
+      <p><strong>EQ คืออะไร?</strong><br>
+      EQ (Emotional Quotient) หรือความฉลาดทางอารมณ์ หมายถึง ความสามารถในการรับรู้ เข้าใจ และจัดการอารมณ์ของตนเอง รวมถึงการเข้าใจความรู้สึกของผู้อื่น และสามารถแสดงออกทางอารมณ์ได้อย่างเหมาะสมกับสถานการณ์</p>
+      <p>ผู้ที่มีความฉลาดทางอารมณ์ไม่ได้หมายความว่าจะไม่โกรธ ไม่เศร้า หรือไม่เครียด แต่หมายถึงการรู้เท่าทันอารมณ์ของตัวเอง และสามารถเลือกวิธีตอบสนองต่อสถานการณ์ต่าง ๆ ได้อย่างเหมาะสม</p>
+      <p>EQ เป็นทักษะสำคัญที่สามารถฝึกฝนและพัฒนาได้ตลอดชีวิต โดยเฉพาะในวัยเรียน ซึ่งเป็นช่วงที่ต้องพบเจอกับความเปลี่ยนแปลง ความกดดัน และการสร้างความสัมพันธ์กับผู้อื่น</p>
+      <h3>องค์ประกอบสำคัญของ EQ</h3>
+      <ol>
+        <li><strong>การรู้จักตนเอง (Self-Awareness)</strong><br>ความสามารถในการสังเกตและเข้าใจอารมณ์ของตัวเอง เช่น รู้ว่ากำลังโกรธ เสียใจ กังวล หรือมีความสุข รวมถึงเข้าใจว่าเหตุการณ์ใดเป็นสิ่งกระตุ้นให้เกิดอารมณ์นั้น</li>
+        <li><strong>การควบคุมอารมณ์ (Self-Regulation)</strong><br>ความสามารถในการจัดการอารมณ์และพฤติกรรมของตัวเอง เช่น เมื่อรู้สึกโกรธสามารถหยุดคิดก่อนพูด หรือเมื่อรู้สึกกังวลสามารถใช้วิธีผ่อนคลายแทนการตื่นตระหนก</li>
+        <li><strong>แรงจูงใจในตนเอง (Motivation)</strong><br>ความสามารถในการสร้างแรงผลักดันให้ตัวเองทำสิ่งต่าง ๆ แม้จะพบกับอุปสรรคหรือความผิดหวัง เช่น การพยายามอ่านหนังสือใหม่หลังจากสอบได้คะแนนไม่ดี</li>
+        <li><strong>การเข้าใจผู้อื่น (Empathy)</strong><br>ความสามารถในการเข้าใจความรู้สึกและมุมมองของผู้อื่น โดยไม่รีบตัดสิน เช่น เมื่อเพื่อนเงียบผิดปกติ เราอาจลองถามด้วยความห่วงใยแทนการคิดว่าเพื่อนไม่อยากคุยด้วย</li>
+        <li><strong>ทักษะทางสังคม (Social Skills)</strong><br>ความสามารถในการสื่อสาร สร้างความสัมพันธ์ ทำงานร่วมกับผู้อื่น และแก้ไขความขัดแย้งอย่างเหมาะสม</li>
+      </ol>
+      <h3>ทำไม EQ จึงสำคัญ?</h3>
+      <ul>
+        <li>ช่วยให้จัดการความโกรธและความเครียดได้ดีขึ้น</li>
+        <li>ช่วยให้เข้าใจความรู้สึกของตัวเอง</li>
+        <li>ลดปัญหาความขัดแย้งกับคนรอบข้าง</li>
+        <li>ช่วยให้ทำงานร่วมกับผู้อื่นได้ดี</li>
+        <li>เพิ่มความสามารถในการแก้ไขปัญหา</li>
+        <li>ช่วยสร้างความสัมพันธ์ที่ดี</li>
+        <li>ทำให้สามารถรับมือกับความผิดหวังได้เหมาะสมขึ้น</li>
+      </ul>
+      <h3>วิธีพัฒนา EQ ในชีวิตประจำวัน</h3>
+      <ul>
+        <li>ฝึกสังเกตอารมณ์ของตัวเองในแต่ละวัน</li>
+        <li>เขียนบันทึกความรู้สึกเมื่อเกิดเหตุการณ์สำคัญ</li>
+        <li>ฝึกหยุดคิดก่อนตอบโต้เมื่อกำลังโกรธ</li>
+        <li>รับฟังความคิดเห็นของผู้อื่น</li>
+        <li>พยายามมองสถานการณ์จากมุมมองของคนอื่น</li>
+        <li>เรียนรู้ที่จะขอโทษเมื่อทำผิด</li>
+        <li>ฝึกพูดถึงความรู้สึกของตัวเองอย่างเหมาะสม</li>
+        <li>ยอมรับว่าทุกคนมีอารมณ์และความรู้สึกที่แตกต่างกัน</li>
+      </ul>
+      <h3>ตัวอย่าง EQ ในชีวิตนักเรียน</h3>
+      <p>หากเพื่อนพูดบางอย่างที่ทำให้เราไม่พอใจ เราอาจรู้สึกโกรธและอยากตอบโต้ทันที แต่การใช้ EQ จะช่วยให้เราหยุดคิดก่อนว่าเพื่อนตั้งใจพูดให้เสียใจหรืออาจเกิดจากความเข้าใจผิด จากนั้นจึงเลือกพูดคุยเพื่อแก้ไขปัญหาแทนการทะเลาะกัน</p>
+      <p><strong>ข้อคิดจาก MindCare:</strong> คนที่มีความฉลาดทางอารมณ์ไม่ใช่คนที่ไม่เคยมีอารมณ์ด้านลบ แต่คือคนที่เรียนรู้ที่จะเข้าใจและจัดการกับอารมณ์ของตัวเองได้</p>
+    `
+  },
+  "self-esteem": {
+    title: "Self-esteem — การเห็นคุณค่าในตัวเอง",
+    html: `
+      <p><strong>Self-esteem คืออะไร?</strong><br>
+      Self-esteem หมายถึง การรับรู้และประเมินคุณค่าของตัวเอง รวมถึงการยอมรับความสามารถ ข้อดี ข้อจำกัด และข้อบกพร่องของตนเองอย่างเหมาะสม</p>
+      <p>การเห็นคุณค่าในตัวเองไม่ได้หมายความว่าเราต้องคิดว่าตัวเองเก่งกว่าคนอื่น หรือสมบูรณ์แบบทุกด้าน แต่หมายถึงการเข้าใจว่าตัวเองมีคุณค่า แม้จะมีข้อผิดพลาดหรือมีบางสิ่งที่ยังทำได้ไม่ดี</p>
+      <p>คนที่มี Self-esteem ที่เหมาะสมมักสามารถยอมรับคำวิจารณ์ได้โดยไม่รู้สึกว่าตัวเองไร้ค่า กล้าลองทำสิ่งใหม่ ๆ และไม่จำเป็นต้องพยายามทำให้ทุกคนพอใจตลอดเวลา</p>
+      <h3>ลักษณะของผู้ที่เห็นคุณค่าในตัวเอง</h3>
+      <ul>
+        <li>ยอมรับข้อดีและข้อบกพร่องของตัวเอง</li>
+        <li>มีความมั่นใจในการตัดสินใจ</li>
+        <li>ไม่ดูถูกตัวเองเมื่อทำผิดพลาด</li>
+        <li>กล้าปฏิเสธสิ่งที่ไม่เหมาะสม</li>
+        <li>ไม่เปรียบเทียบตัวเองกับผู้อื่นมากเกินไป</li>
+        <li>สามารถรับฟังคำแนะนำและนำไปปรับปรุงตัวเอง</li>
+        <li>เชื่อว่าตัวเองสามารถพัฒนาได้</li>
+        <li>รู้จักดูแลความต้องการและความรู้สึกของตัวเอง</li>
+      </ul>
+      <h3>ปัจจัยที่ส่งผลต่อ Self-esteem</h3>
+      <ol>
+        <li><strong>ครอบครัว</strong><br>การได้รับความรัก ความเข้าใจ และการสนับสนุนจากครอบครัว สามารถช่วยส่งเสริมความรู้สึกว่าตนเองมีคุณค่าได้</li>
+        <li><strong>เพื่อนและสังคม</strong><br>การได้รับการยอมรับจากเพื่อนและการมีสภาพแวดล้อมที่ปลอดภัยช่วยให้เกิดความมั่นใจ แต่การถูกกลั่นแกล้งหรือถูกดูถูกบ่อยครั้งอาจส่งผลเสียต่อความรู้สึกต่อตนเอง</li>
+        <li><strong>ประสบการณ์ในชีวิต</strong><br>ความสำเร็จ ความผิดหวัง และเหตุการณ์ต่าง ๆ สามารถส่งผลต่อการมองเห็นคุณค่าของตัวเองได้</li>
+        <li><strong>การเปรียบเทียบกับผู้อื่น</strong><br>การเห็นชีวิตของคนอื่นผ่านโซเชียลมีเดียอาจทำให้บางคนรู้สึกว่าตัวเองด้อยกว่า ทั้งที่เราอาจกำลังเปรียบเทียบชีวิตจริงของตัวเองกับเพียงบางส่วนของชีวิตผู้อื่น</li>
+      </ol>
+      <h3>ผลกระทบเมื่อขาดความมั่นใจในคุณค่าของตัวเอง</h3>
+      <ul>
+        <li>กลัวการทำผิดพลาด</li>
+        <li>ไม่กล้าแสดงความคิดเห็น</li>
+        <li>คิดว่าตัวเองไม่ดีพอ</li>
+        <li>ต้องการการยอมรับจากผู้อื่นอยู่เสมอ</li>
+        <li>เปรียบเทียบตัวเองกับคนอื่นบ่อยครั้ง</li>
+        <li>ยอมทำสิ่งที่ไม่ต้องการเพราะกลัวคนอื่นไม่พอใจ</li>
+        <li>ไม่กล้าลองทำสิ่งใหม่</li>
+      </ul>
+      <h3>วิธีสร้าง Self-esteem</h3>
+      <ul>
+        <li>เขียนข้อดีของตัวเองอย่างน้อย 3 ข้อ</li>
+        <li>ชื่นชมความพยายามของตัวเอง แม้จะเป็นเรื่องเล็กน้อย</li>
+        <li>หยุดใช้คำพูดดูถูกตัวเอง</li>
+        <li>ยอมรับว่าทุกคนมีจุดแข็งและจุดอ่อนแตกต่างกัน</li>
+        <li>ตั้งเป้าหมายเล็ก ๆ และค่อย ๆ ทำให้สำเร็จ</li>
+        <li>อยู่กับคนที่ให้เกียรติและสนับสนุนเรา</li>
+        <li>เรียนรู้ที่จะปฏิเสธสิ่งที่ทำให้รู้สึกไม่สบายใจ</li>
+        <li>ดูแลร่างกายและจิตใจของตัวเอง</li>
+        <li>ไม่ใช้คะแนนสอบ รูปร่าง หรือความคิดเห็นของคนอื่นมาตัดสินคุณค่าทั้งหมดของตัวเอง</li>
+      </ul>
+      <h3>ตัวอย่างในชีวิตประจำวัน</h3>
+      <p>หากเราเห็นเพื่อนสอบได้คะแนนสูงกว่าและเริ่มคิดว่าตัวเองไม่เก่ง ลองเปลี่ยนความคิดเป็น "เพื่อนทำได้ดีเป็นเรื่องที่น่ายินดี ส่วนเราก็สามารถพัฒนาตัวเองได้เหมือนกัน"</p>
+      <p><strong>ข้อคิดจาก MindCare:</strong> คุณไม่จำเป็นต้องเก่งที่สุดหรือสมบูรณ์แบบที่สุดเพื่อที่จะเป็นคนที่มีคุณค่า</p>
+    `
+  },
+  "mindfulness": {
+    title: "Mindfulness — การมีสติอยู่กับปัจจุบัน",
+    html: `
+      <p><strong>Mindfulness คืออะไร?</strong><br>
+      Mindfulness หรือการมีสติอยู่กับปัจจุบัน หมายถึง ความสามารถในการรับรู้สิ่งที่กำลังเกิดขึ้นในขณะนั้น ทั้งความคิด ความรู้สึก และสิ่งแวดล้อมรอบตัว โดยพยายามสังเกตสิ่งเหล่านั้นอย่างไม่ด่วนตัดสิน</p>
+      <p>การมีสติช่วยให้เรารู้เท่าทันความคิดและอารมณ์ของตัวเอง แทนที่จะปล่อยให้ความคิดในอดีตหรือความกังวลเกี่ยวกับอนาคตเข้ามาครอบงำจนไม่สามารถใช้ชีวิตในปัจจุบันได้อย่างเต็มที่</p>
+      <p>Mindfulness ไม่ได้หมายความว่าต้องหยุดคิดหรือทำให้สมองว่างเปล่า แต่เป็นการฝึกให้เราสังเกตความคิดโดยไม่จำเป็นต้องตอบสนองต่อทุกความคิดที่เกิดขึ้น</p>
+      <h3>ประโยชน์ของ Mindfulness</h3>
+      <ul>
+        <li>ช่วยให้รู้เท่าทันอารมณ์ของตัวเอง</li>
+        <li>ช่วยเพิ่มสมาธิในการเรียนและการทำงาน</li>
+        <li>ช่วยลดการตอบสนองต่ออารมณ์อย่างหุนหันพลันแล่น</li>
+        <li>ช่วยให้สังเกตความคิดที่ทำให้เกิดความกังวล</li>
+        <li>ช่วยให้มีเวลาอยู่กับตัวเองมากขึ้น</li>
+        <li>ช่วยให้รับรู้สิ่งดี ๆ ที่เกิดขึ้นในชีวิตประจำวัน</li>
+        <li>เป็นทักษะหนึ่งที่สามารถนำไปใช้ร่วมกับการดูแลความเครียดได้</li>
+      </ul>
+      <h3>วิธีฝึก Mindfulness</h3>
+      <ol>
+        <li><strong>การฝึกหายใจอย่างมีสติ</strong><br>นั่งในท่าที่สบาย สังเกตลมหายใจขณะหายใจเข้าและออก ไม่จำเป็นต้องบังคับให้ลมหายใจเป็นจังหวะใดเป็นพิเศษ หากมีความคิดอื่นเข้ามา ให้รับรู้แล้วค่อย ๆ กลับมาสนใจลมหายใจ</li>
+        <li><strong>การรับประทานอาหารอย่างมีสติ</strong><br>ลองรับประทานอาหารโดยไม่เล่นโทรศัพท์ สังเกตรสชาติ กลิ่น สี และลักษณะของอาหาร ช่วยให้เราใส่ใจกับสิ่งที่กำลังทำมากขึ้น</li>
+        <li><strong>การเดินอย่างมีสติ</strong><br>ขณะเดินให้สังเกตการเคลื่อนไหวของร่างกาย การสัมผัสของเท้ากับพื้น และสิ่งแวดล้อมรอบตัว</li>
+        <li><strong>การสังเกตอารมณ์</strong><br>เมื่อรู้สึกโกรธหรือเศร้า ให้ลองถามตัวเองว่า "ตอนนี้เรากำลังรู้สึกอะไร?" และ "ความรู้สึกนี้เกิดขึ้นจากอะไร?"</li>
+        <li><strong>การทำกิจกรรมทีละอย่าง</strong><br>ฝึกตั้งใจทำสิ่งที่อยู่ตรงหน้า เช่น อ่านหนังสือ ทำการบ้าน หรือฟังเพื่อนพูด โดยลดสิ่งรบกวนที่ไม่จำเป็น</li>
+      </ol>
+      <h3>ตัวอย่างการใช้ Mindfulness ในวัยเรียน</h3>
+      <p>ขณะที่กำลังอ่านหนังสือแล้วเกิดความคิดกังวลเกี่ยวกับการสอบ ให้ลองหยุดพักสักครู่ สังเกตความรู้สึกของตัวเอง หายใจอย่างเป็นธรรมชาติ แล้วค่อยกลับมาอ่านหนังสือต่อทีละส่วน</p>
+      <p><strong>ข้อคิดจาก MindCare:</strong> อดีตเป็นสิ่งที่ผ่านไปแล้ว อนาคตยังมาไม่ถึง แต่ปัจจุบันคือช่วงเวลาที่เราสามารถลงมือทำสิ่งต่าง ๆ ได้</p>
+    `
+  },
+  "burnout": {
+    title: "Burnout — ภาวะหมดไฟ",
+    html: `
+      <p><strong>Burnout คืออะไร?</strong><br>
+      Burnout หรือภาวะหมดไฟ เป็นภาวะที่เกิดจากความเครียดเรื้อรังจากการทำงานที่ไม่ได้รับการจัดการอย่างเหมาะสม โดยองค์การอนามัยโลก (WHO) จัดให้ Burnout เป็นปรากฏการณ์ที่เกี่ยวข้องกับการทำงาน ไม่ได้จัดเป็นโรคทางการแพทย์โดยตรง</p>
+      <p>อย่างไรก็ตาม คำว่า "หมดไฟ" มักถูกใช้ในชีวิตประจำวันเพื่ออธิบายความรู้สึกเหนื่อยล้า หมดแรงจูงใจ หรือรู้สึกไม่อยากทำสิ่งที่เคยชื่นชอบ รวมถึงความเหนื่อยล้าจากการเรียนในกลุ่มนักเรียนด้วย</p>
+      <h3>สัญญาณของภาวะหมดไฟ</h3>
+      <ol>
+        <li><strong>ความเหนื่อยล้าทางร่างกายและจิตใจ</strong><br>รู้สึกเหนื่อยตลอดเวลา แม้จะพักผ่อนแล้วก็ยังรู้สึกไม่มีพลังในการทำสิ่งต่าง ๆ</li>
+        <li><strong>การรู้สึกห่างเหินจากสิ่งที่ทำ</strong><br>เริ่มรู้สึกเบื่อหน่าย ไม่อยากเรียน ไม่อยากทำงาน หรือรู้สึกไม่สนใจสิ่งที่เคยให้ความสำคัญ</li>
+        <li><strong>ประสิทธิภาพลดลง</strong><br>มีสมาธิน้อยลง ทำงานช้าลง และรู้สึกว่าตัวเองไม่สามารถทำสิ่งต่าง ๆ ได้ดีเหมือนเดิม</li>
+        <li><strong>ความรู้สึกทางอารมณ์เปลี่ยนแปลง</strong><br>หงุดหงิดง่าย ท้อแท้ หมดกำลังใจ หรือรู้สึกว่าทุกอย่างเป็นภาระ</li>
+      </ol>
+      <h3>สาเหตุของภาวะหมดไฟ</h3>
+      <ul>
+        <li>การเรียนหรือทำงานหนักเกินไป</li>
+        <li>ไม่มีเวลาพักผ่อนอย่างเหมาะสม</li>
+        <li>มีความคาดหวังต่อตัวเองสูงเกินไป</li>
+        <li>ต้องรับผิดชอบหลายอย่างพร้อมกัน</li>
+        <li>ขาดการสนับสนุนจากคนรอบข้าง</li>
+        <li>ไม่สามารถจัดการเวลาได้อย่างเหมาะสม</li>
+        <li>อยู่ในสภาพแวดล้อมที่กดดันเป็นเวลานาน</li>
+      </ul>
+      <h3>วิธีป้องกันและรับมือกับภาวะหมดไฟ</h3>
+      <ul>
+        <li>หยุดพักเมื่อรู้สึกเหนื่อยล้า</li>
+        <li>แบ่งงานใหญ่ให้เป็นงานเล็ก ๆ</li>
+        <li>จัดลำดับความสำคัญของสิ่งที่ต้องทำ</li>
+        <li>กำหนดเวลาสำหรับการเรียนและการพักผ่อน</li>
+        <li>ทำกิจกรรมที่ช่วยให้เกิดความสุข</li>
+        <li>ลดความคาดหวังที่ไม่จำเป็น</li>
+        <li>พูดคุยกับคนที่ไว้ใจเกี่ยวกับความเหนื่อยล้า</li>
+        <li>ดูแลการนอนหลับและสุขภาพร่างกาย</li>
+        <li>ขอคำปรึกษาจากผู้เชี่ยวชาญหากอาการต่อเนื่องหรือกระทบชีวิตประจำวัน</li>
+      </ul>
+      <h3>ตัวอย่างในชีวิตนักเรียน</h3>
+      <p>นักเรียนที่มีการบ้านจำนวนมาก ต้องเตรียมสอบหลายวิชา และเข้าร่วมกิจกรรมของโรงเรียน อาจเริ่มรู้สึกเหนื่อย ไม่อยากเปิดหนังสือ และไม่มีแรงจูงใจในการเรียน วิธีหนึ่งที่ช่วยได้คือการจัดตารางใหม่ ลดภาระที่ไม่จำเป็น และแบ่งเวลาพักอย่างเหมาะสม</p>
+      <p><strong>ข้อคิดจาก MindCare:</strong> คุณไม่จำเป็นต้องทำทุกอย่างให้สำเร็จในวันเดียว บางครั้งการหยุดพักก็เป็นส่วนหนึ่งของการเดินหน้าต่อ</p>
+    `
+  },
+  "anxiety": {
+    title: "Anxiety — ความวิตกกังวล",
+    html: `
+      <p><strong>Anxiety คืออะไร?</strong><br>
+      Anxiety หรือความวิตกกังวล คือ ความรู้สึกไม่สบายใจ หวาดกลัว หรือกังวลเกี่ยวกับเหตุการณ์ที่อาจเกิดขึ้นในอนาคต โดยมักเกิดจากความไม่แน่นอนหรือการคาดการณ์ว่าสิ่งต่าง ๆ อาจไม่เป็นไปตามที่ต้องการ</p>
+      <p>ความวิตกกังวลเป็นปฏิกิริยาตามธรรมชาติของมนุษย์ เช่น การรู้สึกตื่นเต้นก่อนสอบ การกังวลก่อนพูดหน้าห้อง หรือการกลัวว่าจะทำผิดพลาด ซึ่งความรู้สึกเหล่านี้อาจช่วยให้เราระมัดระวังและเตรียมตัวได้ดีขึ้น</p>
+      <p>อย่างไรก็ตาม หากความวิตกกังวลเกิดขึ้นบ่อยครั้ง รุนแรง หรือส่งผลกระทบต่อการเรียน การนอนหลับ และการใช้ชีวิต อาจเป็นสัญญาณว่าควรได้รับการดูแลเพิ่มเติม</p>
+      <h3>ลักษณะของความวิตกกังวล</h3>
+      <h4>1. ด้านความคิด</h4>
+      <ul>
+        <li>คิดมากเกี่ยวกับเหตุการณ์ที่ยังไม่เกิดขึ้น</li>
+        <li>กลัวว่าจะเกิดสิ่งไม่ดี</li>
+        <li>คิดวนเวียนกับปัญหาเดิม ๆ</li>
+        <li>ไม่มั่นใจในการตัดสินใจ</li>
+        <li>กังวลว่าคนอื่นจะมองตัวเองอย่างไร</li>
+      </ul>
+      <h4>2. ด้านร่างกาย</h4>
+      <ul>
+        <li>หัวใจเต้นเร็ว</li>
+        <li>เหงื่อออกมากกว่าปกติ</li>
+        <li>มือสั่นหรือรู้สึกกระสับกระส่าย</li>
+        <li>ปวดท้องหรือรู้สึกไม่สบายท้อง</li>
+        <li>กล้ามเนื้อตึงหรือปวดเมื่อย</li>
+        <li>นอนหลับยาก</li>
+      </ul>
+      <h4>3. ด้านพฤติกรรม</h4>
+      <ul>
+        <li>หลีกเลี่ยงสถานการณ์ที่ทำให้กังวล</li>
+        <li>ไม่กล้าพูดหรือแสดงความคิดเห็น</li>
+        <li>ตรวจสอบสิ่งต่าง ๆ ซ้ำหลายครั้ง</li>
+        <li>ขอความมั่นใจจากผู้อื่นบ่อยครั้ง</li>
+        <li>ขาดสมาธิในการเรียนหรือทำงาน</li>
+      </ul>
+      <h3>สาเหตุของความวิตกกังวล</h3>
+      <ul>
+        <li>ความกดดันจากการเรียนและการสอบ</li>
+        <li>ความกลัวความล้มเหลว</li>
+        <li>ความไม่มั่นใจในตัวเอง</li>
+        <li>ปัญหาความสัมพันธ์กับเพื่อนหรือครอบครัว</li>
+        <li>การเปลี่ยนแปลงครั้งสำคัญในชีวิต</li>
+        <li>ประสบการณ์ที่ไม่ดีในอดีต</li>
+        <li>การพักผ่อนไม่เพียงพอ</li>
+        <li>ปัจจัยทางร่างกายและพันธุกรรม</li>
+      </ul>
+      <h3>วิธีจัดการความวิตกกังวล</h3>
+      <ol>
+        <li><strong>สำรวจสิ่งที่ทำให้กังวล</strong><br>ลองเขียนสิ่งที่กำลังทำให้ไม่สบายใจลงในกระดาษ เพื่อช่วยให้เห็นปัญหาได้ชัดเจนขึ้น</li>
+        <li><strong>แยกสิ่งที่ควบคุมได้และควบคุมไม่ได้</strong><br>ให้ความสำคัญกับสิ่งที่สามารถลงมือแก้ไขได้ เช่น การเตรียมตัวสอบ แทนการกังวลกับสิ่งที่ยังไม่เกิดขึ้น</li>
+        <li><strong>ฝึกหายใจอย่างช้า ๆ</strong><br>หายใจเข้าและออกอย่างเป็นธรรมชาติ โดยค่อย ๆ ผ่อนลมหายใจออก เพื่อช่วยลดความตื่นตัวของร่างกาย</li>
+        <li><strong>ฝึกอยู่กับปัจจุบัน</strong><br>ใช้เทคนิคการรับรู้สิ่งรอบตัว เช่น การสังเกตสิ่งที่มองเห็นและได้ยิน เพื่อช่วยดึงความสนใจกลับมาจากความคิดที่วนเวียน</li>
+        <li><strong>ลดการคิดล่วงหน้าในแง่ร้าย</strong><br>ลองถามตัวเองว่า เหตุการณ์ที่กลัวมีโอกาสเกิดขึ้นจริงมากแค่ไหน และมีวิธีเตรียมรับมืออย่างไร</li>
+        <li><strong>ดูแลสุขภาพร่างกาย</strong><br>พักผ่อนให้เพียงพอ รับประทานอาหารเหมาะสม และออกกำลังกายอย่างสม่ำเสมอ</li>
+        <li><strong>พูดคุยกับคนที่ไว้ใจ</strong><br>หากรู้สึกกังวลมาก การพูดคุยกับเพื่อน ครอบครัว ครู หรือผู้เชี่ยวชาญอาจช่วยให้ได้รับมุมมองและความช่วยเหลือที่เหมาะสม</li>
+      </ol>
+      <h3>ตัวอย่างความวิตกกังวลในวัยเรียน</h3>
+      <p>นักเรียนคนหนึ่งกำลังจะสอบปลายภาคและเริ่มคิดว่าตัวเองจะสอบตก แม้จะเตรียมตัวอ่านหนังสือมาแล้วก็ตาม ความคิดดังกล่าวอาจทำให้รู้สึกเครียดและนอนไม่หลับ</p>
+      <p>วิธีรับมือคือ แบ่งเนื้อหาออกเป็นส่วนเล็ก ๆ ทบทวนบทเรียนตามแผน และเตือนตัวเองว่าเราไม่สามารถควบคุมผลสอบได้ทั้งหมด แต่สามารถควบคุมความพยายามและการเตรียมตัวของตัวเองได้</p>
+      <p><strong>ข้อคิดจาก MindCare:</strong> อย่าปล่อยให้ความกลัวในสิ่งที่ยังไม่เกิดขึ้น ขโมยความสุขจากสิ่งดี ๆ ที่กำลังเกิดขึ้นในวันนี้</p>
+      <p><em>หมายเหตุ: ความวิตกกังวลทั่วไปไม่เท่ากับโรควิตกกังวล การวินิจฉัยจำเป็นต้องได้รับการประเมินจากผู้เชี่ยวชาญ</em></p>
+    `
+  },
+  "emotional-intelligence": {
+    title: "Emotional Intelligence — การเข้าใจและจัดการอารมณ์",
+    html: `
+      <p><strong>Emotional Intelligence คืออะไร?</strong><br>
+      Emotional Intelligence หมายถึง ความสามารถในการรับรู้ ทำความเข้าใจ และจัดการอารมณ์ของตัวเอง รวมถึงการรับรู้ความรู้สึกของผู้อื่นและนำความเข้าใจนั้นมาใช้ในการสื่อสารและสร้างความสัมพันธ์</p>
+      <p>แนวคิดนี้มีความเกี่ยวข้องกับ EQ โดย Emotional Intelligence มักกล่าวถึงความสามารถหรือกระบวนการในการใช้ความฉลาดทางอารมณ์ ส่วน EQ เป็นคำที่นิยมใช้เรียกหรืออธิบายระดับความสามารถดังกล่าว</p>
+      <p>การเข้าใจอารมณ์เป็นสิ่งสำคัญ เพราะอารมณ์มีอิทธิพลต่อความคิด การตัดสินใจ และพฤติกรรมของเรา หากเราไม่รู้เท่าทันอารมณ์ อาจทำให้ตอบสนองต่อเหตุการณ์ต่าง ๆ อย่างรวดเร็วโดยไม่ทันพิจารณาผลที่จะตามมา</p>
+      <h3>ประเภทของอารมณ์พื้นฐาน</h3>
+      <ol>
+        <li><strong>ความสุข (Happiness)</strong><br>เกิดขึ้นเมื่อเรารู้สึกพอใจ สนุกสนาน หรือได้รับประสบการณ์ที่ดี</li>
+        <li><strong>ความเศร้า (Sadness)</strong><br>เกิดขึ้นเมื่อเผชิญกับการสูญเสีย ความผิดหวัง หรือเหตุการณ์ที่ทำให้เสียใจ</li>
+        <li><strong>ความโกรธ (Anger)</strong><br>เกิดขึ้นเมื่อรู้สึกไม่พอใจ ถูกเอาเปรียบ หรือพบกับสถานการณ์ที่ไม่เป็นธรรม</li>
+        <li><strong>ความกลัว (Fear)</strong><br>เกิดขึ้นเมื่อรู้สึกว่ากำลังเผชิญกับอันตรายหรือสถานการณ์ที่ไม่แน่นอน</li>
+        <li><strong>ความประหลาดใจ (Surprise)</strong><br>เกิดขึ้นเมื่อพบเหตุการณ์ที่ไม่คาดคิด</li>
+        <li><strong>ความรังเกียจ (Disgust)</strong><br>เป็นความรู้สึกไม่ชอบหรือไม่ยอมรับสิ่งที่ทำให้รู้สึกไม่สบายใจ</li>
+      </ol>
+      <p>มนุษย์ยังสามารถมีอารมณ์ผสมกันได้ เช่น รู้สึกทั้งดีใจและกังวลในเวลาเดียวกัน</p>
+      <h3>ทำไมเราจึงควรเข้าใจอารมณ์?</h3>
+      <ul>
+        <li>ช่วยให้รู้ว่าตัวเองต้องการอะไร</li>
+        <li>ช่วยให้ตัดสินใจได้อย่างรอบคอบ</li>
+        <li>ลดการตอบโต้ด้วยอารมณ์</li>
+        <li>ช่วยให้สื่อสารความรู้สึกได้ชัดเจน</li>
+        <li>ช่วยลดความขัดแย้งกับคนรอบข้าง</li>
+        <li>ทำให้เข้าใจความรู้สึกของผู้อื่น</li>
+        <li>ช่วยสร้างความสัมพันธ์ที่ดีขึ้น</li>
+      </ul>
+      <h3>วิธีฝึกเข้าใจและจัดการอารมณ์</h3>
+      <ol>
+        <li><strong>ขั้นตอนที่ 1: สังเกตอารมณ์</strong><br>ถามตัวเองว่า ตอนนี้เรากำลังรู้สึกอะไร เช่น โกรธ เสียใจ กังวล หรือผิดหวัง</li>
+        <li><strong>ขั้นตอนที่ 2: ค้นหาสาเหตุ</strong><br>ลองทบทวนว่าเหตุการณ์หรือความคิดใดทำให้เกิดความรู้สึกนั้น</li>
+        <li><strong>ขั้นตอนที่ 3: ยอมรับอารมณ์</strong><br>ไม่จำเป็นต้องปฏิเสธความรู้สึกของตัวเอง แต่ควรยอมรับว่าอารมณ์นั้นกำลังเกิดขึ้น</li>
+        <li><strong>ขั้นตอนที่ 4: เลือกวิธีตอบสนอง</strong><br>พิจารณาว่าควรพูดคุย พักผ่อน เขียนระบาย หรือแก้ไขปัญหาอย่างไร</li>
+        <li><strong>ขั้นตอนที่ 5: ทบทวนผลลัพธ์</strong><br>หลังจากจัดการสถานการณ์แล้ว ลองสังเกตว่าการตอบสนองของเราส่งผลอย่างไร และมีอะไรที่ควรปรับปรุงหรือไม่</li>
+      </ol>
+      <h3>ตัวอย่างในชีวิตประจำวัน</h3>
+      <p>เมื่อเพื่อนพูดล้อเลียนจนเรารู้สึกโกรธ แทนที่จะตอบโต้ด้วยคำพูดรุนแรง เราอาจบอกเพื่อนว่า "เราไม่ชอบที่พูดแบบนี้ เพราะมันทำให้เราเสียความรู้สึก อยากให้หยุดพูดแบบนี้นะ"</p>
+      <p><strong>ข้อคิดจาก MindCare:</strong> การเข้าใจอารมณ์ไม่ได้ทำให้เราหลีกเลี่ยงความรู้สึกด้านลบได้ทั้งหมด แต่ช่วยให้เราเลือกจัดการความรู้สึกเหล่านั้นได้ดีขึ้น</p>
+    `
+  }
+};
+
+function showKnowledge(key) {
+  const data = knowledgeData[key];
+  if (!data) return;
+  document.getElementById('detail-title').textContent = data.title;
+  document.getElementById('detail-content').innerHTML = data.html;
+  showScreen('knowledge-detail');
+}
+
+// Mental Progress Tracking (ดีขึ้น / ลดลง)
+const moodScores = {
+  happy: 5,
+  good: 4,
+  normal: 3,
+  sad: 2,
+  stressed: 1,
+  anxious: 1
+};
+
+const moodLabels = {
+  happy: 'มีความสุข',
+  good: 'ดี',
+  normal: 'ปกติ',
+  sad: 'เศร้า',
+  stressed: 'เครียด',
+  anxious: 'กังวล'
+};
+
+const moodColors = {
+  happy: '#A78BFA',
+  good: '#60A5FA',
+  normal: '#FBBF24',
+  sad: '#F472B6',
+  stressed: '#F87171',
+  anxious: '#FB923C'
+};
+
+function updateMoodSummary() {
+  const pie = document.getElementById('mood-pie');
+  const legend = document.getElementById('mood-legend');
+  const historyList = document.getElementById('mood-history-list');
+  if (!pie || !legend || !historyList) return;
+
+  if (!moodHistory || moodHistory.length === 0) {
+    pie.style.background = 'conic-gradient(#e5e7eb 0% 100%)';
+    legend.innerHTML = '<div>ยังไม่มีข้อมูล</div>';
+    historyList.innerHTML = '<p style="text-align:center; color:#6b7280;">ยังไม่มีประวัติ</p>';
+    return;
+  }
+
+  // Count moods
+  const counts = {};
+  moodHistory.forEach(m => {
+    counts[m.mood] = (counts[m.mood] || 0) + 1;
+  });
+  const total = moodHistory.length;
+  const moods = Object.keys(counts);
+
+  // Build conic gradient
+  let gradient = 'conic-gradient(';
+  let current = 0;
+  moods.forEach((mood, i) => {
+    const percent = (counts[mood] / total) * 100;
+    const color = moodColors[mood] || '#9ca3af';
+    gradient += `${color} ${current}% ${current + percent}%`;
+    if (i < moods.length - 1) gradient += ', ';
+    current += percent;
+  });
+  gradient += ')';
+  pie.style.background = gradient;
+
+  // Legend
+  legend.innerHTML = moods.map(mood => {
+    const percent = Math.round((counts[mood] / total) * 100);
+    const color = moodColors[mood] || '#9ca3af';
+    return `<div><span class="dot" style="background:${color}"></span> ${moodLabels[mood] || mood} ${percent}%</div>`;
+  }).join('');
+
+  // History list (last 10)
+  const recent = moodHistory.slice(-10).reverse();
+  historyList.innerHTML = recent.map(m => {
+    const date = new Date(m.date);
+    const dateStr = date.toLocaleDateString('th-TH', { day: 'numeric', month: 'short' }) + ' ' + date.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' });
+    const label = moodLabels[m.mood] || m.mood;
+    let extra = '';
+    if (m.note) {
+      extra += `<br><small style="color:#6b7280;">📝 ${m.note.substring(0, 60)}${m.note.length > 60 ? '...' : ''}</small>`;
+    }
+    if (m.goodThings) {
+      extra += `<br><small style="color:#7c3aed;">✨ ${m.goodThings.substring(0, 60)}${m.goodThings.length > 60 ? '...' : ''}</small>`;
+    }
+    return `<div style="padding:8px 0; border-bottom:1px solid #f3e8ff;"><strong>${label}</strong> <span style="float:right; font-size:12px; color:#9ca3af;">${dateStr}</span>${extra}</div>`;
+  }).join('');
+}
+
+function calculateProgress() {
+  if (moodHistory.length < 4) {
+    return { trend: 'neutral', text: 'บันทึกอารมณ์เพิ่มอีกสักหน่อย เพื่อดูแนวโน้มการพัฒนาทางจิตใจ' };
+  }
+  const recent = moodHistory.slice(-7);
+  const older = moodHistory.slice(-14, -7);
+  if (older.length === 0) {
+    return { trend: 'neutral', text: 'กำลังติดตามอารมณ์ของคุณอยู่ ลองบันทึกต่อไปนะ' };
+  }
+  const avgRecent = recent.reduce((s, m) => s + (moodScores[m.mood] || 3), 0) / recent.length;
+  const avgOlder = older.reduce((s, m) => s + (moodScores[m.mood] || 3), 0) / older.length;
+  const diff = avgRecent - avgOlder;
+  if (diff > 0.5) {
+    return { trend: 'good', text: '🎉 การพัฒนาทางจิตใจของคุณดีขึ้น! อารมณ์โดยรวมดีขึ้นในช่วงนี้ ทำต่อไปเรื่อย ๆ นะ' };
+  } else if (diff < -0.5) {
+    return { trend: 'bad', text: '⚠️ แนวโน้มอารมณ์ลดลงเล็กน้อย ลองทำกิจกรรมผ่อนคลายหรือพูดคุยกับคนที่ไว้ใจได้' };
+  } else {
+    return { trend: 'neutral', text: 'อารมณ์ค่อนข้างคงที่ ลองสังเกตตัวเองต่อไปและดูแลใจตัวเองอย่างสม่ำเสมอ' };
+  }
+}
+
+// AI Chat Functions (client-side supportive responses)
+let chatHistory = [];
+
+function sendChat() {
+  const input = document.getElementById('chat-input');
+  const msg = input.value.trim();
+  if (!msg) return;
+  input.value = '';
+
+  // Add user message
+  addChatMessage(msg, 'user');
+
+  // Check for high-risk keywords
+  const riskWords = ['ฆ่าตัว', 'อยากตาย', 'ทำร้ายตัวเอง', 'suicide', 'อยากหายไป'];
+  if (riskWords.some(w => msg.toLowerCase().includes(w))) {
+    setTimeout(() => {
+      addChatMessage('ฉันเป็นห่วงคุณมากนะ 💜 ถ้าคุณกำลังรู้สึกไม่ปลอดภัย โปรดติดต่อสายด่วนสุขภาพจิต 1323 ทันที หรือพูดคุยกับผู้ใหญ่ที่ไว้ใจได้ ฉันอยู่ตรงนี้แต่ต้องการให้คุณได้รับความช่วยเหลือจากคนจริง', 'ai');
+    }, 500);
+    return;
+  }
+
+  // Generate response
+  setTimeout(() => {
+    const response = getAIResponse(msg);
+    addChatMessage(response, 'ai');
+  }, 800);
+}
+
+function addChatMessage(text, type) {
+  const container = document.getElementById('chat-messages');
+  const bubble = document.createElement('div');
+  bubble.className = 'chat-bubble ' + type;
+  bubble.style.cssText = type === 'user' 
+    ? 'background:#8b5cf6; color:white; padding:12px; border-radius:16px; margin:8px 0 8px auto; max-width:80%; text-align:right;'
+    : 'background:#f3e8ff; padding:12px; border-radius:16px; margin:8px 0; max-width:80%;';
+  bubble.innerHTML = text.replace(/\n/g, '<br>');
+  container.appendChild(bubble);
+  container.scrollTop = container.scrollHeight;
+  chatHistory.push({ role: type, text });
+}
+
+function getAIResponse(msg) {
+  const lower = msg.toLowerCase();
+  if (lower.includes('เครียด') || lower.includes('stress')) {
+    return 'เข้าใจเลยว่าความเครียดมันหนักนะ ลองลองฝึกหายใจลึก ๆ หรือไปดูหน้ากิจกรรมผ่อนคลายดูไหม ถ้าอยากเล่าเพิ่มก็ได้เลย ♡';
+  }
+  if (lower.includes('เศร้า') || lower.includes('ไม่ดี') || lower.includes('sad')) {
+    return 'วันที่มีความเศร้าเกิดขึ้นได้ มันไม่เป็นไรเลย ลองเขียนบันทึกอารมณ์ หรือทำกิจกรรมที่ชอบเล็ก ๆ น้อย ๆ ฉันอยู่ตรงนี้รับฟังนะ';
+  }
+  if (lower.includes('เรียน') || lower.includes('สอบ') || lower.includes('งาน')) {
+    return 'เรื่องเรียนมันกดดันได้จริง ๆ นะ ลองแบ่งงานเป็นส่วนเล็ก ๆ พักสมองบ้าง และอย่าลืมดูแลตัวเองด้วย อยากเล่าว่าวันนี้เจออะไรบ้างไหม?';
+  }
+  if (lower.includes('ขอบคุณ') || lower.includes('thank')) {
+    return 'ยินดีเสมอเลยค่ะ ถ้ามีอะไรอีกก็คุยได้เรื่อย ๆ นะ 💜';
+  }
+  // Default supportive
+  const defaults = [
+    'ฉันรับฟังอยู่เลยนะ เล่าต่อได้เลย',
+    'รู้สึกยังไงบ้างตอนนี้ อยากเล่าเพิ่มไหม?',
+    'ขอบคุณที่เล่าให้ฟังนะ มันสำคัญมากที่คุณแบ่งปัน',
+    'ลองดูว่ามีอะไรเล็ก ๆ ที่ทำให้รู้สึกดีขึ้นได้บ้างไหม',
+    'ฉันอยู่ตรงนี้กับคุณนะ ไม่ต้องรีบตอบก็ได้'
+  ];
+  return defaults[Math.floor(Math.random() * defaults.length)];
+}
+
+// Simple Google Login simulation (removed for real auth)
+</script>
+</body>
+</html>
